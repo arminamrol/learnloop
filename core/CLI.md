@@ -10,6 +10,8 @@ The script lives two directories above each skill's base directory. With the ski
 python3 <base>/../../scripts/learnloop.py <group> <command> [args]
 ```
 
+On Windows the interpreter may be `py` or `python` instead of `python3`; use whichever `--version` answers with 3.8+.
+
 Below, `LL` stands for that whole prefix. Every command prints JSON. A failure prints `{"error": "..."}` and exits 1; read the message, fix the cause, don't retry blindly.
 
 ## Commands

@@ -22,7 +22,7 @@ _Not set yet. The tutor asks on the first session._
 
 <!--
 Target / Current use the depth ladder: aware < explain < apply < master.
-Status: todo | active | done | skipped
+Status: todo | active | done | skipped | paused
 -->
 
 | # | Subtopic | Target | Current | Status |

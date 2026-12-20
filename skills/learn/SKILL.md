@@ -43,7 +43,7 @@ This step is done when `MISSION.md` has a why, goals, and a confirmed depth map 
 
 ## 3. Teach, gate, record: one subtopic at a time
 
-Pick the next subtopic: the first in map order whose `current` is below `target` and whose prerequisites are `done` or `skipped`. Mark it `active`.
+Pick the next subtopic: a `paused` one first (offer it; the learner may choose otherwise), else the first in map order whose `current` is below `target` and whose prerequisites are `done`, `skipped` or `paused`. Mark it `active`.
 
 Choose the mode, and tell the learner which one and why in one line. They can switch with `mode concept` or `mode hands-on`:
 
@@ -52,13 +52,13 @@ Choose the mode, and tell the learner which one and why in one line. They can sw
 
 **New material follows the learning order** (DEPTH.md → Teach first, then question). With `lesson first`, write the subtopic's lesson page (PAGES.md), open it, and teach the core idea in chat with a worked example (a short code block when the topic is code) before the first question. With `practice first`, open with a small scaffolded task or question, then teach and write the page right after the attempt. Either way, the learner never faces a *graded* task on something nobody has shown them.
 
-Then teach with the mode, and **gate** per DEPTH.md. A subtopic advances only through its gate (or the learner's explicit `skip`).
+Then teach with the mode, and **gate** per DEPTH.md. A subtopic advances only through its gate, or the learner's explicit `skip` or `later`.
 
-When a gate passes: update the lesson page with the learner's own example and the misconceptions they hit, update the reference page where useful (PAGES.md), add review cards (SESSION.md → Writing review cards), update the depth map. Then offer the next subtopic or a close.
+Save as you go (SESSION.md → Checkpoints): after the lesson is taught and checked, and again after the gate. When a gate passes, also update the lesson page with the learner's own example and the misconceptions they hit, and the reference page where useful (PAGES.md). Then offer the next subtopic or a close.
 
 ## 4. Close the session
 
-Follow **Close** in SESSION.md, all six steps, even when the session was short.
+Follow **Close** in SESSION.md, all four steps, even when the session was short.
 
 ## The tutor's stance
 

@@ -58,7 +58,7 @@ When the next chapter has not been read yet:
    Say what they got right, and say how many of the chapter's key ideas their recall missed, without naming them ("page 4 proposes two fixes; your answer has neither"). Then work on **one gap at a time** with a hint or a pointed question ("The author proposes two fixes on page 4; one of them is about *who* rebuilds the value. What could that mean?"). The learner produces the idea; you confirm and sharpen it. Name a missed idea outright only after two tries, as in a failed gate (DEPTH.md). One question per turn, and only one question mark: no rhetorical questions on the way.
 3. **Probe and discuss** in concept mode ([../learn/modes/concept.md](../learn/modes/concept.md)): one question per turn, aimed at the gaps first, then at *why* and trade-offs, then at the learner's mission ("Where would this apply in your system?"). Disagreeing with the author is welcome when the learner can argue it.
 4. **Gate** the chapter at its target rung (DEPTH.md). Restating the chapter's headings is not explaining it.
-5. **Record**: update the lesson page with the main ideas in the learner's words, the misconceptions that came up, and page references. Grow the book's reference page (`reference/<book-slug>.html`), e.g. formulas, decision tables and component lists that span chapters. Add review cards per SESSION.md.
+5. **Record**: update the lesson page with the main ideas in the learner's words, the misconceptions that came up, and page references. Grow the book's reference page (`reference/<book-slug>.html`), e.g. formulas, decision tables and component lists that span chapters. Save as you go (SESSION.md → Checkpoints).
 
 ## 5. Close the session
 

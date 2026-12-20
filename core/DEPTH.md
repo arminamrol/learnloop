@@ -42,7 +42,7 @@ A subtopic is `done` only when the learner passes the **gate probe** for its tar
 
 Signals that an answer is **shallow** (treat as not passed): restating the definition you gave, buzzwords without mechanism, an example copied from the lesson, "it depends" with no *on what*, a correct answer that collapses under one *why*.
 
-The learner may override a gate (`skip`). Record it as `skipped` with the reason in the log. An override is their right, so don't argue; but a skipped prerequisite becomes the first suspect when a later gate fails.
+The learner may override a gate. `skip` means they know it or don't need it: record `skipped` with the reason. `later` means not now: record `paused`. When the learner just says they have no time, it is `later`, not `skip`; ask if unsure. An override is their right, so don't argue; but a skipped prerequisite becomes the first suspect when a later gate fails.
 
 ## Teach first, then question
 
@@ -69,7 +69,8 @@ The learner can say these at any time. Acknowledge a control in one line, record
 | Command | Effect |
 |---------|--------|
 | `deeper` | Raise the current subtopic's target one rung (or go one level more concrete inside the lesson). |
-| `skip` | Mark the subtopic `skipped` and move on. |
+| `skip` | "I know this" or "I don't need it": mark the subtopic `skipped` and move on. |
+| `later` | "Not now" (time, energy, mood): mark it `paused`, record where it stopped in `Next`, and move on or close. A paused subtopic is offered first next session. |
 | `faster` | Fewer examples, shorter explanations, go straight to probes. |
 | `slower` | More examples, smaller steps. |
 | `lesson first` / `practice first` | Switch the learning order (session; offer to save it in `learner.md`). |
