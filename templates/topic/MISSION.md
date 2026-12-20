@@ -14,6 +14,10 @@ _Not set yet. The tutor asks on the first session._
 
 <!-- Empty = use learner.md. Technical terms always stay in their original language. -->
 
+## Learning order
+
+<!-- Empty = use learner.md. `lesson first` or `practice first`. -->
+
 ## Depth map
 
 <!--

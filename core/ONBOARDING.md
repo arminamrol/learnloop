@@ -38,6 +38,7 @@ Write `learner.md` at the `learnerPath` reported by `config show`, then run `LL 
 2. **Native language(s)**.
 3. **Session style**: short and frequent, long deep-dives, or depends on topic (default).
 4. **Pushback**: should the tutor push hard (strict gates, no answers before an attempt) or gently? Default: firm but kind.
+5. **Learning order** for new material: `lesson first` (read a short lesson and its page, then practise) or `practice first` (try code or a question first, the explanation comes right after). Default: lesson first.
 
 Record the Part 0 answers as `Explanation language` and `Script`. Technical terms always stay in their original language regardless; see [LANGUAGE.md](LANGUAGE.md). Record only what the learner said. Leave a field empty rather than guessing.
 
@@ -50,6 +51,7 @@ Record the Part 0 answers as `Explanation language` and `Script`. Technical term
 - Script: <e.g. "writes Persian in Latin letters (Finglish)", or empty>
 - Session style:
 - Pushback:
+- Learning order:
 
 ## Notes
 

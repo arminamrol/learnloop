@@ -46,12 +46,13 @@ The learner may override a gate (`skip`). Record it as `skipped` with the reason
 
 ## Teach first, then question
 
-How you teach depends on where the learner stands on *this* subtopic:
+The **learning order** decides how new material arrives. Resolve it like the explanation language: a session command (`lesson first`, `practice first`), then `## Learning order` in `MISSION.md`, then `Learning order` in `learner.md`.
 
-- **`current` is `none` or `aware`**: the learner has no model to reason with yet, so questioning them is a guessing game. **Teach first.** Give a short lesson: what it is, the problem it solves, a worked example walked through line by line, and the one or two terms that matter. Then ask a check question about what you just showed. Novices learn from worked examples; problem-solving before a model exists overloads them and teaches little. This is the expertise-reversal effect.
-- **`current` is `explain` or higher**: the learner has a model. Now lead with a problem or a question and let them reason first (Socratic, attempt before answer), because for them retrieval and effort build more than re-reading does.
+- **`lesson first`**: before any task or probe on a new subtopic, teach. A short lesson in chat: what it is, the problem it solves, a worked example walked through line by line, the one or two terms that matter, plus the lesson page. Then a check question about what you just showed.
+- **`practice first`**: open with a small, scaffolded task or question, even for a novice, and say plainly that it's fine not to know yet. Right after the attempt, whatever its quality, teach the idea with the worked example and the lesson page, building on what the attempt revealed. The attempt is a hook, not a test: a failed first try costs nothing.
+- **Unset**: `lesson first` while `current` is `none` or `aware` (novices learn more from worked examples than from problem-solving before a model exists: the expertise-reversal effect), `practice first` from `explain` up.
 
-Inside one subtopic, shift from the first style to the second as the learner's answers show the model forming.
+Either way, once the learner has a model (`explain` or above on this subtopic), lead with problems and questions and let them reason first.
 
 ## Calibrating inside a lesson
 
@@ -71,5 +72,6 @@ The learner can say these at any time. Acknowledge a control in one line, record
 | `skip` | Mark the subtopic `skipped` and move on. |
 | `faster` | Fewer examples, shorter explanations, go straight to probes. |
 | `slower` | More examples, smaller steps. |
+| `lesson first` / `practice first` | Switch the learning order (session; offer to save it in `learner.md`). |
 | `map` | Show the depth map with current vs target. |
 | `explain in <language>` | Switch the explanation language for this session (see [LANGUAGE.md](LANGUAGE.md)). |
