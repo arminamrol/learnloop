@@ -226,9 +226,10 @@ def cmd_topic_add(args):
             (path / name).write_text(text, encoding="utf-8")
     if not (path / "deck.json").exists():
         (path / "deck.json").write_text("[]\n", encoding="utf-8")
-    if cfg["git"] and cfg["layout"] == "per-topic":
-        ensure_git_repo(path)
-        copy_learner_profile(path)
+    if cfg["git"]:
+        repo = path if cfg["layout"] == "per-topic" else Path(cfg["root"]).expanduser()
+        ensure_git_repo(repo)
+        copy_learner_profile(repo)
     cfg["topics"][slug] = {"path": str(path), "title": args.title, "created": today().isoformat()}
     save_config(cfg)
     out({"ok": True, "slug": slug, "path": str(path)})
@@ -399,6 +400,7 @@ def cmd_sync_push(args):
     if root is None:
         out({"ok": True, "skipped": "git disabled"})
         return
+    ensure_git_repo(root)
     copy_learner_profile(root)
     run_git(root, "add", "-A")
     code, _ = run_git(root, "diff", "--cached", "--quiet")

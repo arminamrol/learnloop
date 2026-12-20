@@ -195,6 +195,13 @@ class SyncTests(LearnloopTestCase):
         self.assertIn("oop/sources/.gitkeep", files)
         self.assertFalse(self.run_cli("sync", "push", "oop", "--message", "again")["committed"])
 
+    def test_push_recreates_missing_repo(self):
+        root = self.init_single(git="true")
+        self.run_cli("topic", "add", "oop", "--title", "OOP")
+        subprocess.run(["rm", "-rf", str(root / ".git")], check=True)
+        self.assertTrue(self.run_cli("sync", "push", "oop", "--message", "m")["committed"])
+        self.assertTrue((root / ".git").exists())
+
     def test_push_and_pull_with_remote(self):
         remote = self.base / "remote.git"
         subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
