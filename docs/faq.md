@@ -18,6 +18,12 @@ In your workspace folder (default `~/learning`). Markdown files are meant to be 
 **Does anything leave my machine?**
 Only what Claude Code itself sends to the model, plus git pushes to the remote *you* configure. Nothing else.
 
+**Can it read my book?**
+Yes, if you give it the file. PDFs are read page by page (large PDFs need poppler installed); EPUBs are converted to text with `LL book extract`. Without a file, the tutor works from your recall and asks you for the table of contents instead of guessing it.
+
+**Does the language coach read all my messages?**
+The hook only checks whether a message looks like the coached language. When it does, Claude adds corrections to that answer and logs the rule you broke plus a short anonymised example. Your messages themselves are never stored.
+
 **Do I need Python?**
 Yes, `python3` 3.8+ with the standard library only. It's preinstalled on macOS and most Linux distributions.
 

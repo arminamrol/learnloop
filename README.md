@@ -6,7 +6,7 @@ Any topic: object-oriented design, a new programming language, an architecture s
 
 [فارسی](README.fa.md)
 
-> **Status: alpha.** Phase 1 (`/learn`, `/recall`) is implemented. See the [roadmap](#roadmap).
+> **Status: alpha.** Phases 1–2 (`/learn`, `/recall`, `/book`, `/lang`) are implemented. See the [roadmap](#roadmap).
 
 ## Why
 
@@ -35,7 +35,7 @@ In Claude Code:
 /plugin install learnloop@learnloop
 ```
 
-Requirements: Claude Code, `python3` (3.8+, standard library only), and `git` if you want sync.
+Requirements: Claude Code, `python3` (3.8+, standard library only), and `git` if you want sync. For reading large PDFs with `/book`: poppler (`brew install poppler`, `apt install poppler-utils`).
 
 ## Quickstart
 
@@ -43,12 +43,12 @@ Requirements: Claude Code, `python3` (3.8+, standard library only), and `git` if
 /learnloop:learn oop
 ```
 
-The first run asks a few setup questions: where to keep your workspace, git or not, your language. Then for each new topic:
+The first run asks your language first, then a few setup questions: where to keep your workspace, git or not, and whether you prefer to read a lesson first or try first. Then for each new topic:
 
 1. **Mission**: why you're learning it and what you'll do with it.
-2. **Depth map**: the subtopics and how deep each should go for your goal. You can adjust it.
-3. **Level-check**: 4–6 real questions to find where you stand.
-4. **Teach → gate → record**, one subtopic at a time, in conversation. You get a lesson page (HTML) for each finished subtopic and review cards for the deck.
+2. **Level-check**: 4–6 real questions to find where you stand.
+3. **Depth map**: the subtopics, where you stand on each, and how deep each should go for your goal. You can adjust it.
+4. **Teach → gate → record**, one subtopic at a time: a lesson (HTML page plus a worked example in chat) or a first try, depending on your learning order; then practice, a gate, and review cards.
 
 Come back any day:
 
@@ -58,7 +58,7 @@ Come back any day:
 /learnloop:recall oop 15    # 15 cards from one topic
 ```
 
-During a lesson, say any of: `deeper`, `skip`, `faster`, `slower`, `map`, `mode hands-on`, `explain in <language>`.
+During a lesson, say any of: `deeper`, `skip`, `faster`, `slower`, `map`, `mode hands-on`, `lesson first`, `practice first`, `explain in <language>`.
 
 ## Commands
 
@@ -66,6 +66,9 @@ During a lesson, say any of: `deeper`, `skip`, `faster`, `slower`, `map`, `mode 
 |---------|--------------|
 | `/learnloop:learn <topic>` | Start or continue a topic: mission, depth map, level-check, lessons with gates. |
 | `/learnloop:recall [topic] [n]` | Spaced-repetition review of due cards, interleaved across topics. |
+| `/learnloop:book <title or file>` | Read a book with a tutor: reading guide before each chapter, free recall and discussion after, chapter gates. Reads your PDF or EPUB if you add one. |
+| `/learnloop:lang <language>` | Practise any human language: CEFR level-check, role-play conversations, writing correction, focus lessons on your recurring mistakes. |
+| `/learnloop:lang coach on <language>` | Passive coach: whenever you write to Claude Code in that language, the answer ends with a short correction section. `coach off` stops it. |
 
 ## Your workspace
 
@@ -85,6 +88,16 @@ During a lesson, say any of: `deeper`, `skip`, `faster`, `slower`, `map`, `mode 
 ```
 
 Everything is plain markdown and JSON in a folder you own. Details: [docs/file-formats.md](docs/file-formats.md).
+
+### Books and languages
+
+```
+/learnloop:book ~/Downloads/some-book.pdf    # copies the file into the topic's sources/ (never committed)
+/learnloop:lang english                       # level-check, then practice
+/learnloop:lang coach on english              # corrections during normal work
+```
+
+The passive coach stores only the *rule* you broke and a short anonymised example (`mistakes.json`), never your messages. Recurring patterns become focus lessons.
 
 ### Continue on another machine
 
@@ -111,7 +124,7 @@ Explanations can be in any language: set it once in `learner.md`, per topic, or 
 ## Roadmap
 
 - [x] **Phase 1**: core workspace, `/learn` (concept and hands-on modes), `/recall`
-- [ ] **Phase 2**: `/book` (read a book with a tutor), `/lang` (any human language, plus an optional passive coach during normal work)
+- [x] **Phase 2**: `/book` (read a book with a tutor), `/lang` (any human language, plus an optional passive coach during normal work)
 - [ ] **Phase 3**: Anki export, podcast episodes from lessons
 
 ## Acknowledgements

@@ -19,8 +19,10 @@ Everything learnloop knows about you lives in plain files. Markdown files are yo
   "git": true,
   "autoPush": true,
   "topics": {
-    "oop": { "path": "/path/to/learning/oop", "title": "Object-oriented design", "created": "2026-12-20" }
-  }
+    "oop": { "path": "/path/to/learning/oop", "title": "Object-oriented design", "kind": "general", "created": "2026-12-20" },
+    "lang-english": { "path": "/path/to/learning/lang-english", "title": "English", "kind": "lang", "created": "2026-12-21" }
+  },
+  "coach": { "enabled": true, "languages": [{ "code": "en", "slug": "lang-english" }] }
 }
 ```
 
@@ -54,6 +56,8 @@ Everything learnloop knows about you lives in plain files. Markdown files are yo
 | `lab/NNNN-name/` | Hands-on exercises: README, starter files, tests. |
 | `sources/` | Your local files (PDFs, EPUBs). Git-ignored. |
 | `assets/` | `lesson.css`, `quiz.js` and any reusable widgets. |
+| `mistakes.json` | Language topics only: recurring mistake patterns with counts. Managed by the CLI. |
+| `sources/text/` | Book topics only: text extracted from an EPUB (`LL book extract`). Git-ignored. |
 
 ### Depth map (in `MISSION.md`)
 
@@ -84,3 +88,18 @@ Rungs: `none`, `aware`, `explain`, `apply`, `master`. Status: `todo`, `active`, 
   "lastReviewed": "2026-12-20"
 }
 ```
+
+### Mistake pattern (in `mistakes.json`)
+
+```json
+{
+  "pattern": "missing article before singular countable noun",
+  "category": "grammar",
+  "count": 6,
+  "examples": ["I have meeting → I have a meeting"],
+  "first": "2026-12-15",
+  "last": "2026-12-21"
+}
+```
+
+Examples are short and anonymised: no names, companies, projects or code.

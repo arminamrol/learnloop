@@ -8,7 +8,7 @@
 
 [English](README.md)
 
-> **وضعیت: alpha.** فاز ۱ (`/learn` و `/recall`) پیاده‌سازی شده است.
+> **وضعیت: alpha.** فاز ۱ و ۲ (`/learn`، `/recall`، `/book`، `/lang`) پیاده‌سازی شده‌اند.
 
 ## چرا؟
 
@@ -59,6 +59,16 @@
 /learnloop:recall           # مرور کارت‌های سررسیدشده‌ی همه‌ی موضوع‌ها
 /learnloop:recall oop 15    # ۱۵ کارت از یک موضوع
 ```
+
+کتاب و زبان:
+
+```
+/learnloop:book ~/Downloads/some-book.pdf     # خواندن کتاب با معلم، فصل به فصل
+/learnloop:lang english                        # تمرین هر زبانی: سطح‌سنجی CEFR، گفتگو، اصلاح نوشته
+/learnloop:lang coach on english               # اصلاح خودکار انگلیسیِ شما در کار روزمره با Claude Code
+```
+
+coach فقط *قاعده‌ای* که اشتباه شده و یک مثال کوتاه و بی‌نام را ذخیره می‌کند، نه پیام‌های شما را.
 
 وسط درس می‌توانید بگویید: `deeper`، `skip`، `faster`، `slower`، `map`، `mode hands-on`، `explain in <language>`.
 

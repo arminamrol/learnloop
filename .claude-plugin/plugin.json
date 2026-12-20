@@ -1,6 +1,6 @@
 {
   "name": "learnloop",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "description": "A tutor for Claude Code that teaches any topic in depth across sessions: level-checks, depth gates, spaced repetition, and a learning workspace you can sync with git.",
   "author": {
     "name": "Armin Amrollahian",
@@ -9,9 +9,20 @@
   "homepage": "https://github.com/arminamrol/learnloop",
   "repository": "https://github.com/arminamrol/learnloop",
   "license": "MIT",
-  "keywords": ["learning", "tutor", "education", "spaced-repetition", "socratic", "study"],
+  "keywords": [
+    "education",
+    "language-learning",
+    "learning",
+    "reading",
+    "socratic",
+    "spaced-repetition",
+    "study",
+    "tutor"
+  ],
   "skills": [
     "./skills/learn",
-    "./skills/recall"
+    "./skills/recall",
+    "./skills/book",
+    "./skills/lang"
   ]
 }

@@ -37,3 +37,11 @@ python3 <plugin>/scripts/learnloop.py config set autoPush false
 At session start the tutor runs `git pull --ff-only` if the workspace has a remote. At session end it commits with a message like `learnloop(oop): polymorphism gate passed`, then pushes if `autoPush` is on. If something fails (no network, diverged history), you get a one-line warning and the session continues.
 
 `sources/` is always git-ignored. Use a **private** repository: the workspace holds personal notes and your answers.
+
+## Passive language coach
+
+`/learnloop:lang coach on <language>` turns it on; `coach off` turns it off. It is a `UserPromptSubmit` hook shipped with the plugin: when the coach is on and your message looks like it is written in a coached language, Claude gets a short instruction to answer normally and then add at most 3 corrections. Messages in other languages, slash commands and code blocks are left alone. The hook is silent when the coach is off and never blocks a prompt.
+
+## Script guard
+
+A `Stop` hook shipped with the plugin. When your profile says you read Persian in Latin letters (Finglish) and the last reply of a learnloop session contains Arabic-script words, it asks Claude once to send that reply again in Latin letters. It does nothing in other sessions or for other scripts.

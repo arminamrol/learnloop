@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-21
+
+### Added
+
+- `/learnloop:book`: read a book with a tutor. Reading guide before each chapter, free recall first after it, gaps checked against the actual text with page numbers, chapter gates, book reference page. Reads PDFs (poppler for large files) and EPUBs (`LL book extract`).
+- `/learnloop:lang`: practise any human language. CEFR level-check in the target language, role-play conversations, writing correction, focus lessons on recurring mistakes, production-style review cards.
+- Passive language coach (`/learnloop:lang coach on|off`): a `UserPromptSubmit` hook that adds short corrections when you write to Claude Code in a coached language. Stores only rule patterns and anonymised examples.
+- CLI: topic kinds (`--kind book|lang`), `lang log`, `lang mistakes`, `coach on|off|status`, `book extract`.
+- Script guard: a `Stop` hook that has Claude resend a learnloop reply in Latin letters when Arabic-script words slip into a Finglish reply.
+
+### Changed
+
+- `/book` reads PDFs as text with `pdftotext` when poppler is installed, rendering pages only for figures.
+
 ## [0.1.3] - 2026-12-20
 
 ### Fixed
