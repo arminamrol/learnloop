@@ -217,3 +217,128 @@ class SyncTests(LearnloopTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LangTests(LearnloopTestCase):
+    def setUp(self):
+        super().setUp()
+        self.init_single()
+        self.run_cli("topic", "add", "lang-english", "--title", "English", "--kind", "lang")
+
+    def test_kind_is_registered(self):
+        topics = self.run_cli("topic", "list")["topics"]
+        self.assertEqual(topics[0]["kind"], "lang")
+
+    def test_log_counts_same_pattern_and_keeps_three_examples(self):
+        for i in range(4):
+            self.run_cli("lang", "log", "lang-english", "--pattern", "Missing article", "--category", "grammar",
+                         "--example", f"have meeting {i} → have a meeting {i}")
+        entry = self.run_cli("lang", "log", "lang-english", "--pattern", "missing article", "--category", "grammar")["entry"]
+        self.assertEqual(entry["count"], 5)
+        self.assertEqual(len(entry["examples"]), 3)
+
+    def test_mistakes_sorted_by_count(self):
+        self.run_cli("lang", "log", "lang-english", "--pattern", "a", "--category", "grammar")
+        for _ in range(2):
+            self.run_cli("lang", "log", "lang-english", "--pattern", "b", "--category", "spelling")
+        patterns = [m["pattern"] for m in self.run_cli("lang", "mistakes", "lang-english")["mistakes"]]
+        self.assertEqual(patterns, ["b", "a"])
+
+    def test_coach_on_off(self):
+        coach = self.run_cli("coach", "on", "en", "--slug", "lang-english")["coach"]
+        self.assertTrue(coach["enabled"])
+        self.assertEqual(coach["languages"], [{"code": "en", "slug": "lang-english"}])
+        self.run_cli("coach", "on", "fr", ok=True)
+        coach = self.run_cli("coach", "off", "en")["coach"]
+        self.assertEqual([l["code"] for l in coach["languages"]], ["fr"])
+        self.assertFalse(self.run_cli("coach", "off")["coach"]["enabled"])
+        self.run_cli("coach", "on", "en", "--slug", "nope", ok=False)
+
+
+HOOK = Path(__file__).resolve().parents[2] / "scripts" / "coach_hook.py"
+
+
+class CoachHookTests(LearnloopTestCase):
+    def hook(self, prompt):
+        result = subprocess.run([sys.executable, str(HOOK)], input=json.dumps({"prompt": prompt}),
+                                env=self.env, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0)
+        return json.loads(result.stdout)["hookSpecificOutput"]["additionalContext"] if result.stdout else None
+
+    def setUp(self):
+        super().setUp()
+        self.init_single()
+        self.run_cli("topic", "add", "lang-english", "--title", "English", "--kind", "lang")
+
+    def test_silent_when_off_or_unconfigured(self):
+        self.assertIsNone(self.hook("Can you explain how the cache works in this project?"))
+
+    def test_fires_on_english_prose(self):
+        self.run_cli("coach", "on", "en", "--slug", "lang-english")
+        context = self.hook("Can you explain me why the build is fail when I run it?")
+        self.assertIn("English", context)
+        self.assertIn("lang log lang-english", context)
+
+    def test_silent_on_finglish_code_and_commands(self):
+        self.run_cli("coach", "on", "en", "--slug", "lang-english")
+        self.assertIsNone(self.hook("ok shode hala berim phase badi ro ejra konim"))
+        self.assertIsNone(self.hook("/learnloop:learn oop"))
+        self.assertIsNone(self.hook("```\nthe is are to and of it that this\n```"))
+
+    def test_never_fails_on_bad_input(self):
+        result = subprocess.run([sys.executable, str(HOOK)], input="not json", env=self.env, capture_output=True, text=True)
+        self.assertEqual((result.returncode, result.stdout), (0, ""))
+
+
+class BookTests(LearnloopTestCase):
+    def test_extract_epub_in_spine_order(self):
+        import zipfile
+        epub = self.base / "b.epub"
+        with zipfile.ZipFile(epub, "w") as z:
+            z.writestr("META-INF/container.xml", '<container><rootfiles><rootfile full-path="OEBPS/c.opf"/></rootfiles></container>')
+            z.writestr("OEBPS/c.opf", '<package><manifest><item id="a" href="one.xhtml"/><item id="b" href="two.xhtml"/></manifest>'
+                                      '<spine><itemref idref="b"/><itemref idref="a"/></spine></package>')
+            z.writestr("OEBPS/one.xhtml", "<html><body><h1>Chapter One</h1><p>First.</p><script>x()</script></body></html>")
+            z.writestr("OEBPS/two.xhtml", "<html><body><h1>Preface</h1><p>Hello</p></body></html>")
+        files = self.run_cli("book", "extract", str(epub), "--out", str(self.base / "text"))["files"]
+        self.assertEqual([f["firstLine"] for f in files], ["Preface", "Chapter One"])
+        self.assertNotIn("x()", (self.base / "text" / "002.txt").read_text())
+
+    def test_extract_rejects_non_epub(self):
+        bad = self.base / "x.epub"
+        bad.write_text("nope")
+        self.run_cli("book", "extract", str(bad), "--out", str(self.base / "t"), ok=False)
+
+
+GUARD = Path(__file__).resolve().parents[2] / "scripts" / "script_guard.py"
+
+
+class ScriptGuardTests(LearnloopTestCase):
+    def setUp(self):
+        super().setUp()
+        (self.base / "config").mkdir(parents=True)
+        (self.base / "config" / "learner.md").write_text("# Learner\n\n- Script: writes Persian in Latin letters (Finglish)\n")
+
+    def guard(self, user, assistant, active=False):
+        transcript = self.base / "t.jsonl"
+        lines = [{"type": "user", "message": {"role": "user", "content": user}},
+                 {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": assistant}]}}]
+        transcript.write_text("\n".join(json.dumps(l, ensure_ascii=False) for l in lines))
+        event = {"transcript_path": str(transcript), "stop_hook_active": active}
+        result = subprocess.run([sys.executable, str(GUARD)], input=json.dumps(event), env=self.env, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0)
+        return json.loads(result.stdout) if result.stdout else None
+
+    def test_blocks_arabic_script_in_learnloop_session(self):
+        out = self.guard("/learnloop:lang english", "Khoob bood, \u0686\u0647 problem-i bood?")
+        self.assertEqual(out["decision"], "block")
+        self.assertIn("\u0686\u0647", out["reason"])
+
+    def test_ignores_code_other_sessions_and_second_pass(self):
+        self.assertIsNone(self.guard("/learnloop:learn oop", "Ok. `\u0686\u0647` dar code"))
+        self.assertIsNone(self.guard("fix my build", "\u0686\u0647"))
+        self.assertIsNone(self.guard("/learnloop:learn oop", "\u0686\u0647", active=True))
+
+    def test_silent_when_learner_uses_persian_script(self):
+        (self.base / "config" / "learner.md").write_text("# Learner\n\n- Script: Persian script\n")
+        self.assertIsNone(self.guard("/learnloop:learn oop", "\u0686\u0647"))

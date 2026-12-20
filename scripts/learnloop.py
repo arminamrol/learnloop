@@ -230,7 +230,7 @@ def cmd_topic_add(args):
         repo = path if cfg["layout"] == "per-topic" else Path(cfg["root"]).expanduser()
         ensure_git_repo(repo)
         copy_learner_profile(repo)
-    cfg["topics"][slug] = {"path": str(path), "title": args.title, "created": today().isoformat()}
+    cfg["topics"][slug] = {"path": str(path), "title": args.title, "kind": args.kind, "created": today().isoformat()}
     save_config(cfg)
     out({"ok": True, "slug": slug, "path": str(path)})
 
@@ -244,6 +244,7 @@ def cmd_topic_list(args):
         topics.append({
             "slug": slug,
             "title": meta["title"],
+            "kind": meta.get("kind", "general"),
             "path": str(path),
             "exists": path.exists(),
             "cards": len(deck),
@@ -424,6 +425,127 @@ def cmd_sync_push(args):
     out(result)
 
 
+# ---------------------------------------------------------------- language coach
+
+
+def read_mistakes(path):
+    f = path / "mistakes.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+
+
+def cmd_lang_log(args):
+    """Record one error pattern. Same pattern (case-insensitive) → count up."""
+    cfg = load_config()
+    path = topic_path(cfg, args.slug)
+    mistakes = read_mistakes(path)
+    key = args.pattern.strip().lower()
+    entry = next((m for m in mistakes if m["pattern"].lower() == key), None)
+    if entry is None:
+        entry = {"pattern": args.pattern.strip(), "category": args.category, "count": 0,
+                 "examples": [], "first": today().isoformat()}
+        mistakes.append(entry)
+    entry["count"] += 1
+    entry["last"] = today().isoformat()
+    if args.example and args.example not in entry["examples"]:
+        entry["examples"] = (entry["examples"] + [args.example])[-3:]
+    (path / "mistakes.json").write_text(json.dumps(mistakes, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    out({"ok": True, "entry": entry})
+
+
+def cmd_lang_mistakes(args):
+    cfg = load_config()
+    mistakes = read_mistakes(topic_path(cfg, args.slug))
+    mistakes.sort(key=lambda m: m.get("last", ""), reverse=True)
+    mistakes.sort(key=lambda m: m["count"], reverse=True)
+    out({"mistakes": mistakes[:args.top]})
+
+
+def cmd_coach(args):
+    cfg = load_config()
+    coach = cfg.setdefault("coach", {"enabled": False, "languages": []})
+    if args.action == "on":
+        if not args.language:
+            raise LearnloopError("coach on needs a language code, e.g. `coach on en --slug lang-english`")
+        if args.slug:
+            topic_path(cfg, args.slug)
+        langs = [l for l in coach["languages"] if l["code"] != args.language]
+        langs.append({"code": args.language, "slug": args.slug})
+        coach.update(enabled=True, languages=langs)
+    elif args.action == "off":
+        if args.language:
+            coach["languages"] = [l for l in coach["languages"] if l["code"] != args.language]
+            coach["enabled"] = bool(coach["languages"])
+        else:
+            coach["enabled"] = False
+    if args.action != "status":
+        save_config(cfg)
+    out({"coach": coach})
+
+
+# ---------------------------------------------------------------- books
+
+
+class _TextOnly(__import__("html.parser").parser.HTMLParser):
+    BLOCK = {"p", "div", "br", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "section"}
+
+    def __init__(self):
+        super().__init__()
+        self.parts, self.skip = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.skip += 1
+        elif tag in self.BLOCK:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self.skip:
+            self.skip -= 1
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+    def text(self):
+        import re
+        return re.sub(r"\n\s*\n+", "\n\n", "".join(self.parts)).strip()
+
+
+def cmd_book_extract(args):
+    """EPUB → one numbered text file per spine item, so the Read tool can page through it."""
+    import posixpath
+    import re
+    import zipfile
+    src = Path(args.file).expanduser()
+    dest = Path(args.out).expanduser()
+    if not zipfile.is_zipfile(src):
+        raise LearnloopError(f"not an EPUB (zip) file: {src}")
+    dest.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(src) as z:
+        container = z.read("META-INF/container.xml").decode("utf-8", "replace")
+        opf_path = re.search(r'full-path="([^"]+)"', container).group(1)
+        opf = z.read(opf_path).decode("utf-8", "replace")
+        base = posixpath.dirname(opf_path)
+        manifest = {m.group(1): m.group(2) for m in re.finditer(r'<item\b[^>]*\bid="([^"]+)"[^>]*\bhref="([^"]+)"', opf)}
+        manifest.update({m.group(2): m.group(1) for m in re.finditer(r'<item\b[^>]*\bhref="([^"]+)"[^>]*\bid="([^"]+)"', opf)})
+        spine = re.findall(r'<itemref\b[^>]*\bidref="([^"]+)"', opf)
+        files = []
+        for n, idref in enumerate(spine, 1):
+            href = manifest.get(idref)
+            if not href:
+                continue
+            parser = _TextOnly()
+            parser.feed(z.read(posixpath.join(base, href)).decode("utf-8", "replace"))
+            text = parser.text()
+            if not text:
+                continue
+            first = text.splitlines()[0][:80]
+            out_file = dest / f"{n:03d}.txt"
+            out_file.write_text(text + "\n", encoding="utf-8")
+            files.append({"file": str(out_file), "firstLine": first, "chars": len(text)})
+    out({"ok": True, "files": files})
+
+
 # ---------------------------------------------------------------- cli
 
 
@@ -454,6 +576,7 @@ def build_parser():
     add.add_argument("--title", required=True)
     add.add_argument("--path")
     add.add_argument("--adopt", action="store_true")
+    add.add_argument("--kind", choices=["general", "book", "lang"], default="general")
     add.set_defaults(func=cmd_topic_add)
     topic.add_parser("list").set_defaults(func=cmd_topic_list)
     tp = topic.add_parser("path")
@@ -481,6 +604,30 @@ def build_parser():
     stats.add_argument("slug", nargs="?")
     stats.set_defaults(func=cmd_deck_stats)
 
+    lang = sub.add_parser("lang").add_subparsers(dest="cmd", required=True)
+    log = lang.add_parser("log")
+    log.add_argument("slug")
+    log.add_argument("--pattern", required=True, help="the rule, e.g. 'missing article before singular countable noun'")
+    log.add_argument("--category", required=True, help="grammar | vocabulary | spelling | word-order | register | punctuation")
+    log.add_argument("--example", default="", help="short, anonymised: 'I have meeting → I have a meeting'")
+    log.set_defaults(func=cmd_lang_log)
+    mis = lang.add_parser("mistakes")
+    mis.add_argument("slug")
+    mis.add_argument("--top", type=int, default=10)
+    mis.set_defaults(func=cmd_lang_mistakes)
+
+    book = sub.add_parser("book").add_subparsers(dest="cmd", required=True)
+    ext = book.add_parser("extract")
+    ext.add_argument("file", help="an .epub file")
+    ext.add_argument("--out", required=True, help="folder for the text files, inside the topic's sources/")
+    ext.set_defaults(func=cmd_book_extract)
+
+    coach = sub.add_parser("coach")
+    coach.add_argument("action", choices=["on", "off", "status"])
+    coach.add_argument("language", nargs="?", help="ISO 639-1 code, e.g. en, de, fr")
+    coach.add_argument("--slug", help="the language topic that collects the patterns")
+    coach.set_defaults(func=cmd_coach)
+
     sync = sub.add_parser("sync").add_subparsers(dest="cmd", required=True)
     pull = sync.add_parser("pull")
     pull.add_argument("slug")
@@ -496,7 +643,7 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     try:
         args.func(args)
-    except (LearnloopError, json.JSONDecodeError, ValueError) as exc:
+    except (LearnloopError, json.JSONDecodeError, ValueError, KeyError, OSError, AttributeError) as exc:
         out({"error": str(exc)})
         return 1
     return 0
