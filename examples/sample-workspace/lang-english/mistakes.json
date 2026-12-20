@@ -1,0 +1,33 @@
+[
+  {
+    "pattern": "missing article before singular countable noun",
+    "category": "grammar",
+    "count": 6,
+    "examples": [
+      "I have meeting \u2192 I have a meeting",
+      "we need new server \u2192 we need a new server"
+    ],
+    "first": "2026-12-15",
+    "last": "2026-12-19"
+  },
+  {
+    "pattern": "past simple instead of present perfect for unfinished time",
+    "category": "grammar",
+    "count": 3,
+    "examples": [
+      "I worked here since 2022 \u2192 I have worked here since 2022"
+    ],
+    "first": "2026-12-15",
+    "last": "2026-12-18"
+  },
+  {
+    "pattern": "explain + indirect object without 'to'",
+    "category": "grammar",
+    "count": 1,
+    "examples": [
+      "explain me \u2192 explain to me"
+    ],
+    "first": "2026-12-16",
+    "last": "2026-12-16"
+  }
+]

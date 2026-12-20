@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encapsulation</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+  <h1>Encapsulation</h1>
+  <p class="meta">Object-oriented design · #1 Encapsulation · <span class="depth">explain</span> · 2026-12-18</p>
+  <p class="goal">You can explain why an object should guard its own state, and spot code where it doesn't.</p>
+
+  <h2>The problem</h2>
+  <p>If any code can set <code>account.balance = -500</code>, the rule "a balance never goes negative" has to be re-checked everywhere the field is touched. Someone forgets once, and the data is wrong.</p>
+
+  <h2>Worked example</h2>
+<pre><code>class Account {
+  #balance = 0;                       // hidden: only methods below can change it
+
+  get balance(): number {             // read from outside, never write
+    return this.#balance;
+  }
+
+  deposit(amount: number): void {
+    if (amount &lt;= 0) throw new Error("amount must be positive");
+    this.#balance += amount;
+  }
+
+  withdraw(amount: number): void {
+    if (amount &gt; this.#balance) throw new Error("insufficient funds");
+    this.#balance -= amount;          // invariant: balance &gt;= 0, always
+  }
+}</code></pre>
+  <p>The rule lives in one place. Callers cannot break it, even by accident. <span class="sidenote">Source: <a href="https://www.typescriptlang.org/docs/handbook/2/classes.html#member-visibility">TypeScript Handbook: member visibility</a></span></p>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>A getter and setter for every field: that is a public field with more typing, not encapsulation.</li>
+    <li>Returning an internal array: callers can <code>.push()</code> into it. Return a copy.</li>
+    <li>Thinking <code>private</code> protects at runtime: it is compile-time only; <code>#field</code> is enforced at runtime.</li>
+  </ul>
+
+  <div class="quiz" data-answer="b">
+    <p class="q">Which change actually protects the invariant?</p>
+    <button data-choice="a">Add a public setter that assigns the new balance</button>
+    <button data-choice="b">Make the field private and check rules in withdraw</button>
+    <p class="explain" hidden>A setter still lets callers write any value; the rule must sit inside the method that changes state.</p>
+  </div>
+
+  <details class="recall"><summary>What does encapsulation protect, and from what?</summary>The object's invariants, from outside code changing state without going through the rules.</details>
+  <details class="recall"><summary>A class has getters and setters for every field. Encapsulated?</summary>No: callers still set any value and enforce rules themselves.</details>
+
+  <p class="next">Next: polymorphism · Ask your tutor anything that was unclear.</p>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>

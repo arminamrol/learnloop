@@ -86,6 +86,10 @@ cd ~/learning && git remote add origin git@github.com:<you>/my-learning.git && g
 
 روی سیستم دیگر: clone کنید، plugin را نصب کنید، `/learnloop:learn` را اجرا کنید و مسیر clone را بدهید. موضوع‌ها و پروفایلتان برمی‌گردند. فایل‌های پوشه‌ی `sources/` (کتاب‌ها و PDFها) هیچ‌وقت commit نمی‌شوند؛ خودتان منتقلشان کنید.
 
+## نمونه
+
+یک workspace نمونه (کاملاً خیالی) و یک جلسهٔ نمونه: [examples/](examples/README.md)
+
 ## مستندات
 
 مستندات کامل به انگلیسی است: [Concepts](docs/concepts.md) · [File formats](docs/file-formats.md) · [Configuration](docs/configuration.md) · [FAQ](docs/faq.md)

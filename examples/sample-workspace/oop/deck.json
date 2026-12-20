@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "q": "What does encapsulation protect, and from what?",
+    "a": "An object's invariants: internal state can only change through methods that enforce its rules, not from outside code.",
+    "tag": "encapsulation",
+    "depth": "explain",
+    "box": 1,
+    "next": "2026-12-19",
+    "streak": 0,
+    "lapses": 0,
+    "created": "2026-12-18"
+  },
+  {
+    "id": 2,
+    "q": "Give a sign in code review that a class is not encapsulated.",
+    "a": "Public mutable fields or getters/setters for everything, so callers change state and enforce rules themselves.",
+    "tag": "encapsulation",
+    "depth": "explain",
+    "box": 1,
+    "next": "2026-12-19",
+    "streak": 0,
+    "lapses": 0,
+    "created": "2026-12-18"
+  }
+]

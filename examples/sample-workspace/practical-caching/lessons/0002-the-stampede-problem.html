@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch2 reading guide</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+  <h1>Chapter 2: The Stampede Problem</h1>
+  <p class="meta">Practical Caching · reading guide · PDF page 4 · 2026-12-18</p>
+  <p class="goal">The question this chapter answers: what happens when a popular cache entry expires, and how do you stop it from taking the database down?</p>
+
+  <h2>Watch for</h2>
+  <ul>
+    <li>What exactly goes wrong at the moment a hot key expires.</li>
+    <li>The two fixes the author proposes, and which situation each one suits.</li>
+    <li>Why simply making the TTL longer is not one of them.</li>
+  </ul>
+
+  <h2>Key terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td><span class="term">hot key</span></td><td>A cache entry read far more often than the rest</td></tr>
+    <tr><td><span class="term">TTL</span></td><td>Time to live: how long an entry stays before it expires</td></tr>
+  </table>
+
+  <h2>Your mission</h2>
+  <p>Your API slows down when popular product pages expire. Read with that incident in mind: which fix would you try first?</p>
+
+  <p class="next">After reading, come back for free recall: what were the main ideas, without looking?</p>
+</body>
+</html>

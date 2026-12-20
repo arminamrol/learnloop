@@ -87,7 +87,7 @@ During a lesson, say any of: `deeper`, `skip`, `later`, `faster`, `slower`, `map
 └── go/
 ```
 
-Everything is plain markdown and JSON in a folder you own. Details: [docs/file-formats.md](docs/file-formats.md).
+Everything is plain markdown and JSON in a folder you own. Details: [docs/file-formats.md](docs/file-formats.md). For a real-looking example after a few sessions, browse [examples/](examples/README.md), including a [sample session](examples/sample-session.md).
 
 ### Books and languages
 

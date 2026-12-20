@@ -1,0 +1,108 @@
+/* learnloop lesson stylesheet. Shared by every lesson and reference page in a topic. */
+:root {
+  --bg: #fffff8;
+  --fg: #1f1f1f;
+  --muted: #6b6b6b;
+  --accent: #a00000;
+  --rule: #d9d6c8;
+  --code-bg: #f3f1e7;
+  --ok: #1f7a3a;
+  --bad: #a32020;
+  --measure: 38rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151513;
+    --fg: #e8e6dc;
+    --muted: #9c9a90;
+    --accent: #ff8a7a;
+    --rule: #3a3933;
+    --code-bg: #22221f;
+    --ok: #6fd08c;
+    --bad: #ff8080;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151513; --fg: #e8e6dc; --muted: #9c9a90; --accent: #ff8a7a;
+  --rule: #3a3933; --code-bg: #22221f; --ok: #6fd08c; --bad: #ff8080;
+}
+* { box-sizing: border-box; }
+html { font-size: 18px; }
+body {
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem;
+  max-width: calc(var(--measure) + 2rem);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  line-height: 1.6;
+}
+/* Right-to-left explanation languages (Persian, Arabic, Hebrew): set dir="rtl" on <html> or a block. */
+[dir="rtl"] body, body[dir="rtl"] { font-family: "Vazirmatn", "Tahoma", sans-serif; }
+code, pre, .term { direction: ltr; unicode-bidi: isolate; }
+h1 { font-weight: 400; font-size: 2rem; line-height: 1.2; margin: 0 0 .25rem; }
+h2 { font-weight: 400; font-style: italic; font-size: 1.35rem; margin: 2.5rem 0 .5rem; }
+h3 { font-size: 1rem; margin: 1.75rem 0 .25rem; }
+a { color: var(--accent); }
+.meta { color: var(--muted); font-size: .85rem; margin-bottom: 2rem; }
+.goal {
+  border-left: 3px solid var(--accent);
+  padding: .25rem 0 .25rem 1rem;
+  margin: 1.5rem 0;
+}
+[dir="rtl"] .goal { border-left: 0; border-right: 3px solid var(--accent); padding: .25rem 1rem .25rem 0; }
+pre {
+  background: var(--code-bg);
+  padding: .9rem 1rem;
+  overflow-x: auto;
+  font-size: .8rem;
+  line-height: 1.45;
+  border-radius: 4px;
+}
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .85em; }
+:not(pre) > code { background: var(--code-bg); padding: .05em .3em; border-radius: 3px; }
+.sidenote { color: var(--muted); font-size: .85rem; }
+.depth {
+  display: inline-block;
+  font: .7rem/1 "SF Mono", Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: .2rem .4rem;
+  color: var(--muted);
+}
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { border-bottom: 1px solid var(--rule); padding: .4rem .5rem; text-align: start; vertical-align: top; }
+figure { margin: 1.5rem 0; }
+figcaption { color: var(--muted); font-size: .8rem; }
+svg { max-width: 100%; height: auto; }
+
+/* Quiz widget (assets/quiz.js) */
+.quiz { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; margin: 1.5rem 0; }
+.quiz .q { margin-top: 0; }
+.quiz button {
+  display: block; width: 100%; text-align: start; margin: .4rem 0;
+  padding: .55rem .75rem; font: inherit; font-size: .95rem;
+  background: transparent; color: var(--fg);
+  border: 1px solid var(--rule); border-radius: 4px; cursor: pointer;
+}
+.quiz button:hover { border-color: var(--fg); }
+.quiz button.correct { border-color: var(--ok); color: var(--ok); }
+.quiz button.wrong { border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.quiz .explain { color: var(--muted); font-size: .9rem; }
+
+/* Recall prompt: answer in your head first, then open. No JS. */
+details.recall { border-top: 1px solid var(--rule); padding: .6rem 0; }
+details.recall summary { cursor: pointer; }
+details.recall[open] summary { color: var(--muted); }
+
+.next {
+  margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+  font-size: .9rem; color: var(--muted);
+}
+@media print {
+  body { max-width: none; padding: 0; }
+  .quiz button { border: 1px solid #999; }
+  details.recall { display: block; }
+}
