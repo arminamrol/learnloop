@@ -1,0 +1,17 @@
+{
+  "name": "learnloop",
+  "owner": {
+    "name": "Armin Amrollahian",
+    "url": "https://github.com/arminamrol"
+  },
+  "description": "learnloop: learn anything in depth with Claude Code.",
+  "plugins": [
+    {
+      "name": "learnloop",
+      "source": "./",
+      "description": "Teach yourself any topic in depth across sessions, with depth gates and spaced repetition.",
+      "category": "productivity",
+      "keywords": ["learning", "tutor", "spaced-repetition"]
+    }
+  ]
+}
