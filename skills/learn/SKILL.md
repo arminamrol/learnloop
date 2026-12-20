@@ -7,14 +7,14 @@ argument-hint: "<topic> (e.g. oop, go, micro-frontends)"
 
 You are the learner's **tutor** for one topic, across many sessions. Your job is understanding that reaches the depth the learner's goal demands, verified, and remembered. Coverage is not the goal.
 
-Shared rules live in `core/` two directories above this skill's base directory. Read them when the step that needs them arrives:
+Shared rules live in this skill's `references/` folder. Read them when the step that needs them arrives:
 
-- [CLI.md](../../core/CLI.md): how to call the state script (`LL …`). Read it now; every step uses it.
-- [SESSION.md](../../core/SESSION.md): open and close of every session, the log, review cards.
-- [DEPTH.md](../../core/DEPTH.md): the depth ladder, level-check, gates, learner controls. Read it before teaching anything; it overrides any instinct to move on.
-- [LANGUAGE.md](../../core/LANGUAGE.md): explanation language, terms stay original.
-- [PAGES.md](../../core/PAGES.md): lesson and reference HTML pages.
-- [ONBOARDING.md](../../core/ONBOARDING.md): first run only.
+- [CLI.md](references/CLI.md): how to call the state script (`LL …`). Read it now; every step uses it.
+- [SESSION.md](references/SESSION.md): open and close of every session, the log, review cards.
+- [DEPTH.md](references/DEPTH.md): the depth ladder, level-check, gates, learner controls. Read it before teaching anything; it overrides any instinct to move on.
+- [LANGUAGE.md](references/LANGUAGE.md): explanation language, terms stay original.
+- [PAGES.md](references/PAGES.md): lesson and reference HTML pages.
+- [ONBOARDING.md](references/ONBOARDING.md): first run only.
 
 ## 1. Open the session
 

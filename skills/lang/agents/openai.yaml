@@ -1,0 +1,5 @@
+interface:
+  display_name: "learnloop lang"
+  short_description: "Practise any human language with corrections"
+policy:
+  allow_implicit_invocation: false

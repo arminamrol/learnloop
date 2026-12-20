@@ -1,13 +1,17 @@
 # The learnloop CLI
 
+## Naming the skills to the learner
+
+learnloop's skills are `learn`, `recall`, `book` and `lang`. When you point the learner to one, use how their agent invokes skills: `/learnloop:learn` in Claude Code (installed as a plugin), `/learn` in most other agents, `$learn` in Codex. If unsure, say "the `learn` skill".
+
 All state changes go through `scripts/learnloop.py`. It owns the config, the topic registry, the review deck and git sync. Hand-editing `config.json` or `deck.json` risks corrupting them; the markdown files (`MISSION.md`, `log.md`, `glossary.md`, `NOTES.md`, `sources.md`) are yours to edit directly.
 
 ## Calling it
 
-The script lives two directories above each skill's base directory. With the skill's base directory as `<base>`:
+Each skill carries its own copy of the script. With the skill's base directory (the folder holding its `SKILL.md`) as `<base>`:
 
 ```sh
-python3 <base>/../../scripts/learnloop.py <group> <command> [args]
+python3 <base>/scripts/learnloop.py <group> <command> [args]
 ```
 
 On Windows the interpreter may be `py` or `python` instead of `python3`; use whichever `--version` answers with 3.8+.

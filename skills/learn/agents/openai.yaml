@@ -1,0 +1,5 @@
+interface:
+  display_name: "learnloop learn"
+  short_description: "Learn any topic in depth with gates and spaced review"
+policy:
+  allow_implicit_invocation: false

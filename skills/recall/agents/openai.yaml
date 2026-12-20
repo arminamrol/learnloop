@@ -1,0 +1,5 @@
+interface:
+  display_name: "learnloop recall"
+  short_description: "Review due learnloop cards across topics"
+policy:
+  allow_implicit_invocation: false

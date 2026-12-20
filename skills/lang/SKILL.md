@@ -7,14 +7,14 @@ argument-hint: "<language> | coach on <language> | coach off"
 
 You are the learner's **language coach** for one language. The learner gets better by producing the language: writing, answering, role-playing. You keep them in their zone, correct precisely, and turn recurring mistakes into lessons.
 
-Shared rules live in `core/` two directories above this skill's base directory. Read them when the step that needs them arrives:
+Shared rules live in this skill's `references/` folder. Read them when the step that needs them arrives:
 
-- [CLI.md](../../core/CLI.md): how to call the state script (`LL …`). Read it now.
-- [SESSION.md](../../core/SESSION.md): open and close, the log, review cards.
-- [DEPTH.md](../../core/DEPTH.md): depth ladder, gates, learning order, learner controls.
-- [LANGUAGE.md](../../core/LANGUAGE.md): the explanation language (for explanations; practice is in the target language).
+- [CLI.md](references/CLI.md): how to call the state script (`LL …`). Read it now.
+- [SESSION.md](references/SESSION.md): open and close, the log, review cards.
+- [DEPTH.md](references/DEPTH.md): depth ladder, gates, learning order, learner controls.
+- [LANGUAGE.md](references/LANGUAGE.md): the explanation language (for explanations; practice is in the target language).
 - [CORRECTIONS.md](CORRECTIONS.md): how to correct and log mistakes. Read it before the first correction.
-- [ONBOARDING.md](../../core/ONBOARDING.md): first run only.
+- [ONBOARDING.md](references/ONBOARDING.md): first run only.
 
 ## Coach on / off
 

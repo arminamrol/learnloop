@@ -22,7 +22,7 @@ If the directory is a single cloned topic (`MISSION.md` at its top level), it ca
 Otherwise ask:
 
 1. **Layout**:
-   - `single` (default): one folder holds every topic. One `git clone` restores everything on another machine, and `/learnloop:recall` reviews across topics with no setup.
+   - `single` (default): one folder holds every topic. One `git clone` restores everything on another machine, and the `recall` skill reviews across topics with no setup.
    - `per-topic`: each topic lives wherever you choose, e.g. inside the project you are learning with. Each one is a separate folder or repo.
 2. **Root folder** (single only): default `~/learning`.
 3. **Git**: track learning history in git? Default yes. It gives backup and lets you continue on another machine.
