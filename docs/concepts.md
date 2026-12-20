@@ -35,7 +35,7 @@ Before the first lesson, the tutor asks 4–6 real questions across the map, ris
 
 A subtopic is finished only when you pass its **gate**: a fresh question (or, in hands-on mode, a task with no hints) for the target rung. Restating the definition, buzzwords without mechanism, or an example copied from the lesson don't pass. Fail twice and the tutor steps down a rung, rebuilds, and climbs again.
 
-You can always say `skip`. It's recorded, and if a later gate fails, the skipped prerequisite is the first suspect.
+You can always say `skip` ("I know this" or "I don't need it") or `later` ("not now"). A skip is recorded, and if a later gate fails the skipped prerequisite is the first suspect. A paused subtopic is offered first next session.
 
 ## Modes
 
@@ -46,7 +46,7 @@ The tutor picks a mode per subtopic and says why; `mode concept` or `mode hands-
 
 ## Spaced repetition
 
-After a gate passes, the tutor writes 2–5 review cards. `/learnloop:recall` brings them back on a Leitner schedule:
+After a lesson is taught and checked, the tutor writes 1–2 basic review cards; after a gate passes, 2–4 deeper ones. `/learnloop:recall` brings them back on a Leitner schedule:
 
 | Box | Next review after |
 |-----|-------------------|
@@ -61,3 +61,7 @@ Pass → up one box. Fail → back to box 1. Questions are reworded each time so
 ## Fluency vs storage
 
 Understanding something in the moment (fluency) feels like learning, but what lasts is storage strength, which grows from effortful retrieval spaced over time. That's why learnloop makes you answer before it explains, gates before moving on, and reviews on a schedule. It's harder than reading a summary, and that is the point.
+
+## Nothing waits for the end
+
+Sessions often end by closing the terminal. So the tutor saves each milestone the moment it happens: lesson page, cards, depth map, glossary, and today's log entry with a concrete `Next`. A `SessionEnd` hook then commits the workspace (and pushes, if you enabled it). The next session picks up exactly where you stopped.

@@ -2,6 +2,14 @@
 
 Tutor model: Sonnet 5. Judge model: Opus. Each run used fresh fixtures.
 
+## v0.2.1 (2026-12-21)
+
+A real workspace review (OOP, a book, English) found that sessions ended without a close lost their log and sync, decks stayed empty after skips, "no time" was recorded as skip, and an old profile never got new fields. New scenarios cover the fixes. The `SessionEnd` autosave hook is covered by unit tests.
+
+| Run | Scope | Result |
+|-----|-------|--------|
+| 13 | L14 (later ≠ skip), L15 (checkpoint without close), L16 (profile migration) | 3/3 |
+
 ## v0.2.0 (2026-12-21)
 
 Phase 2: `/book`, `/lang`, passive coach (hook), script guard (hook). The hooks are covered by unit tests; the scenarios cover the skills and the coach's behaviour given the hook's injected context.

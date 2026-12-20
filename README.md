@@ -58,7 +58,7 @@ Come back any day:
 /learnloop:recall oop 15    # 15 cards from one topic
 ```
 
-During a lesson, say any of: `deeper`, `skip`, `faster`, `slower`, `map`, `mode hands-on`, `lesson first`, `practice first`, `explain in <language>`.
+During a lesson, say any of: `deeper`, `skip`, `later`, `faster`, `slower`, `map`, `mode hands-on`, `lesson first`, `practice first`, `explain in <language>`.
 
 ## Commands
 

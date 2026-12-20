@@ -45,3 +45,9 @@ At session start the tutor runs `git pull --ff-only` if the workspace has a remo
 ## Script guard
 
 A `Stop` hook shipped with the plugin. When your profile says you read Persian in Latin letters (Finglish) and the last reply of a learnloop session contains Arabic-script words, it asks Claude once to send that reply again in Latin letters. It does nothing in other sessions or for other scripts.
+
+## Autosave at session end
+
+A `SessionEnd` hook shipped with the plugin. If the session used learnloop and git is enabled, it commits any changes in your workspace (`learnloop: autosave at session end`) and pushes when `autoPush` is on. It never prompts for credentials and gives up silently on errors.
+
+All hooks run only when `python3` is on the `PATH`; otherwise they do nothing.

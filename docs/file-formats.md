@@ -69,7 +69,7 @@ Everything learnloop knows about you lives in plain files. Markdown files are yo
 | 3 | Composition over inheritance | apply | none | todo |
 ```
 
-Rungs: `none`, `aware`, `explain`, `apply`, `master`. Status: `todo`, `active`, `done`, `skipped`.
+Rungs: `none`, `aware`, `explain`, `apply`, `master`. Status: `todo`, `active`, `done`, `skipped`, `paused`.
 
 ### Review card (in `deck.json`)
 

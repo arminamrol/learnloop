@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-21
+
+Fixes from a real workspace review (three topics, several sessions).
+
+### Fixed
+
+- Sessions that ended without an explicit close lost their log and never synced. The tutor now saves each milestone as it happens (lesson page, cards, depth map, glossary, an in-progress log entry with `Next`), and a `SessionEnd` hook commits the workspace.
+- Review decks stayed empty when subtopics were skipped before a gate. Taught-and-checked lessons now get 1–2 basic cards right away; gates add deeper ones.
+- "No time" was recorded as `skip`. A new `later` control marks a subtopic `paused`, and it is offered first next session.
+- Profiles created by older versions now get their missing fields (like `Learning order`) asked once at session open.
+- Hooks no longer print errors when `python3` is missing.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added
