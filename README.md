@@ -6,7 +6,7 @@ Any topic: object-oriented design, a new programming language, an architecture s
 
 [فارسی](README.fa.md)
 
-> **Status: alpha.** Phases 1–2 (`/learn`, `/recall`, `/book`, `/lang`) are implemented. See the [roadmap](#roadmap).
+> **Status: alpha.** All three phases (`/learn`, `/recall`, `/book`, `/lang`, `/export`) are implemented. See the [roadmap](#roadmap).
 
 ## Why
 
@@ -68,6 +68,8 @@ During a lesson, say any of: `deeper`, `skip`, `faster`, `slower`, `map`, `mode 
 | `/learnloop:recall [topic] [n]` | Spaced-repetition review of due cards, interleaved across topics. |
 | `/learnloop:book <title or file>` | Read a book with a tutor: reading guide before each chapter, free recall and discussion after, chapter gates. Reads your PDF or EPUB if you add one. |
 | `/learnloop:lang <language>` | Practise any human language: CEFR level-check, role-play conversations, writing correction, focus lessons on your recurring mistakes. |
+| `/learnloop:export anki [topic]` | Export review cards for Anki (tab-separated file, or `.apkg` with genanki). |
+| `/learnloop:export podcast <topic> [subtopic]` | A 6–10 minute two-host episode about something you studied: script plus audio (macOS `say`, or OpenAI/ElevenLabs with your key). |
 | `/learnloop:lang coach on <language>` | Passive coach: whenever you write to Claude Code in that language, the answer ends with a short correction section. `coach off` stops it. |
 
 ## Your workspace
@@ -99,6 +101,15 @@ Everything is plain markdown and JSON in a folder you own. Details: [docs/file-f
 
 The passive coach stores only the *rule* you broke and a short anonymised example (`mistakes.json`), never your messages. Recurring patterns become focus lessons.
 
+### Off the terminal
+
+```
+/learnloop:export anki                    # all topics → exports/anki-all-<date>.txt, import in Anki
+/learnloop:export podcast oop encapsulation   # podcast/001-encapsulation.md + .m4a
+```
+
+Podcast audio uses macOS `say` for free when it has a voice for the language (English by default). Other languages need `OPENAI_API_KEY` or `ELEVENLABS_API_KEY`; without one you get the script only. Cloud engines receive the script text.
+
 ### Continue on another machine
 
 With git enabled, add a **private** remote to your workspace once:
@@ -125,7 +136,7 @@ Explanations can be in any language: set it once in `learner.md`, per topic, or 
 
 - [x] **Phase 1**: core workspace, `/learn` (concept and hands-on modes), `/recall`
 - [x] **Phase 2**: `/book` (read a book with a tutor), `/lang` (any human language, plus an optional passive coach during normal work)
-- [ ] **Phase 3**: Anki export, podcast episodes from lessons
+- [x] **Phase 3**: Anki export, podcast episodes from lessons
 
 ## Acknowledgements
 

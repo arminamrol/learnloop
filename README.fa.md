@@ -8,7 +8,7 @@
 
 [English](README.md)
 
-> **وضعیت: alpha.** فاز ۱ و ۲ (`/learn`، `/recall`، `/book`، `/lang`) پیاده‌سازی شده‌اند.
+> **وضعیت: alpha.** هر سه فاز (`/learn`، `/recall`، `/book`، `/lang`، `/export`) پیاده‌سازی شده‌اند.
 
 ## چرا؟
 
@@ -67,6 +67,15 @@
 /learnloop:lang english                        # تمرین هر زبانی: سطح‌سنجی CEFR، گفتگو، اصلاح نوشته
 /learnloop:lang coach on english               # اصلاح خودکار انگلیسیِ شما در کار روزمره با Claude Code
 ```
+
+خروجی برای بیرون از ترمینال:
+
+```
+/learnloop:export anki                         # کارت‌های مرور برای Anki
+/learnloop:export podcast oop encapsulation    # یک اپیزود پادکست دونفره، متن و صدا
+```
+
+صدای پادکست با `say` مک رایگان است (انگلیسی به‌صورت پیش‌فرض). برای فارسی کلید OpenAI یا ElevenLabs لازم است، وگرنه فقط متن ساخته می‌شود.
 
 coach فقط *قاعده‌ای* که اشتباه شده و یک مثال کوتاه و بی‌نام را ذخیره می‌کند، نه پیام‌های شما را.
 

@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-21
+
+### Added
+
+- `/learnloop:export anki [topic]`: review cards as a tab-separated Anki file with deck and tag headers, or `.apkg` when genanki is installed. Stable note IDs, so re-imports update cards.
+- `/learnloop:export podcast <topic> [subtopic]`: a 6–10 minute two-host episode written for the ear (cold open, worked example, your own misconception, trade-off, recap, recall questions), rendered with macOS `say`, OpenAI or ElevenLabs, or script-only.
+- CLI: `export anki`, `podcast render`.
+- Exports and podcast audio are git-ignored.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added

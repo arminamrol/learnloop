@@ -57,6 +57,8 @@ Everything learnloop knows about you lives in plain files. Markdown files are yo
 | `sources/` | Your local files (PDFs, EPUBs). Git-ignored. |
 | `assets/` | `lesson.css`, `quiz.js` and any reusable widgets. |
 | `mistakes.json` | Language topics only: recurring mistake patterns with counts. Managed by the CLI. |
+| `podcast/NNN-name.md` | Podcast episode scripts (front matter + `**A:**`/`**B:**` turns). Audio next to them is git-ignored. |
+| `exports/` | Anki exports. Git-ignored. |
 | `sources/text/` | Book topics only: text extracted from an EPUB (`LL book extract`). Git-ignored. |
 
 ### Depth map (in `MISSION.md`)

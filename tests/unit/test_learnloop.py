@@ -342,3 +342,87 @@ class ScriptGuardTests(LearnloopTestCase):
     def test_silent_when_learner_uses_persian_script(self):
         (self.base / "config" / "learner.md").write_text("# Learner\n\n- Script: Persian script\n")
         self.assertIsNone(self.guard("/learnloop:learn oop", "\u0686\u0647"))
+
+
+class ExportTests(LearnloopTestCase):
+    def setUp(self):
+        super().setUp()
+        self.init_single()
+        self.run_cli("topic", "add", "oop", "--title", "OOP")
+        self.run_cli("deck", "add", "oop", "--json", json.dumps([
+            {"q": "Why\tcomposition?", "a": "Swap behaviour\nat runtime", "tag": "composition over inheritance", "depth": "explain"}]))
+
+    def test_anki_tsv_has_headers_and_clean_fields(self):
+        out = self.base / "anki.txt"
+        result = self.run_cli("export", "anki", "--out", str(out))
+        self.assertEqual(result["cards"], 1)
+        lines = out.read_text().splitlines()
+        self.assertIn("#separator:tab", lines)
+        self.assertIn("#guid column:1", lines)
+        self.assertIn("#deck column:4", lines)
+        row = lines[-1].split("\t")
+        self.assertEqual(row[:4], ["learnloop-oop-1", "Why composition?", "Swap behaviour at runtime", "learnloop::oop"])
+        self.assertIn("composition-over-inheritance", row[4])
+
+    def test_apkg_needs_genanki(self):
+        try:
+            import genanki  # noqa: F401
+            self.skipTest("genanki installed")
+        except ImportError:
+            pass
+        err = self.run_cli("export", "anki", "--out", str(self.base / "x.apkg"), ok=False)
+        self.assertIn("genanki", err["error"])
+
+
+PODCAST = """---
+language: en
+hosts: A=Sara, B=Omid
+---
+# Episode 1
+
+**A:** Why would anyone prefer composition?
+**B (Omid):** Because behaviour can change at runtime,
+and you avoid deep hierarchies.
+A: Got it.
+"""
+
+
+class PodcastTests(LearnloopTestCase):
+    def write_script(self):
+        script = self.base / "ep.md"
+        script.write_text(PODCAST)
+        return script
+
+    def test_parse_turns_and_continuations(self):
+        sys.path.insert(0, str(SCRIPT.parent))
+        import learnloop
+        meta, turns = learnloop.parse_podcast(PODCAST)
+        self.assertEqual(meta["language"], "en")
+        self.assertEqual([h for h, _ in turns], ["A", "B", "A"])
+        self.assertTrue(turns[1][1].endswith("deep hierarchies."))
+
+    def test_render_with_fake_engine_writes_wav(self):
+        self.env["LEARNLOOP_TTS_FAKE"] = "1"
+        out = self.base / "ep.wav"
+        result = self.run_cli("podcast", "render", str(self.write_script()), "--out", str(out))
+        self.assertEqual((result["engine"], result["turns"]), ("fake", 3))
+        import wave
+        with wave.open(str(out)) as w:
+            self.assertGreater(w.getnframes(), 0)
+
+    def test_no_engine_explains_fallback(self):
+        script = self.base / "fa.md"
+        script.write_text(PODCAST.replace("language: en", "language: zz"))
+        env = {k: v for k, v in self.env.items() if k not in ("OPENAI_API_KEY", "ELEVENLABS_API_KEY", "LEARNLOOP_TTS_FAKE")}
+        result = subprocess.run([sys.executable, str(SCRIPT), "podcast", "render", str(script), "--out", str(self.base / "x.wav")],
+                                env=env, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("script itself is ready", json.loads(result.stdout)["error"])
+
+    @unittest.skipUnless(__import__("shutil").which("say") and __import__("shutil").which("afconvert"), "macOS only")
+    def test_render_with_say_to_m4a(self):
+        out = self.base / "ep.m4a"
+        result = self.run_cli("podcast", "render", str(self.write_script()), "--out", str(out), "--engine", "say")
+        self.assertEqual(result["engine"], "say")
+        self.assertNotEqual(result["voices"]["A"], "")
+        self.assertGreater(out.stat().st_size, 1000)

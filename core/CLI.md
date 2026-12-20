@@ -32,6 +32,8 @@ Below, `LL` stands for that whole prefix. Every command prints JSON. A failure p
 | `LL lang log <slug> --pattern "<rule>" --category <cat> [--example "<short, anonymised>"]` | Count one language mistake pattern in a `lang` topic (`mistakes.json`). The same pattern wording adds up. |
 | `LL lang mistakes <slug> [--top N]` | Recurring patterns, most frequent first. |
 | `LL book extract <file.epub> --out <dir>` | Turn an EPUB into numbered text files in reading order. Keep `<dir>` inside the topic's `sources/` (never committed). |
+| `LL export anki [slug…] --out <file.txt\|file.apkg>` | Export review cards for Anki: tab-separated with deck and tag headers (any Anki ≥ 2.1.55), or `.apkg` when `genanki` is installed. |
+| `LL podcast render <script.md> --out <file.m4a\|file.wav> [--engine auto\|say\|openai\|elevenlabs]` | Turn a two-host episode script into audio. `auto` picks `say` if it has a voice for the language, then OpenAI, then ElevenLabs. |
 | `LL coach on <code> --slug <slug>` / `LL coach off [code]` / `LL coach status` | Turn the passive language coach on or off for a language (ISO 639-1 code). |
 | `LL sync pull <slug>` | Fetch the latest workspace before a session. A no-op without git or remote. |
 | `LL sync push <slug> --message "<msg>"` | Commit (and push if `autoPush`) after a session. A failed push leaves the work committed and returns a `warning`. |

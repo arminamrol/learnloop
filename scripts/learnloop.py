@@ -28,7 +28,7 @@ BOX_INTERVALS = {1: 1, 2: 3, 3: 7, 4: 16, 5: 35}
 MAX_BOX = max(BOX_INTERVALS)
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = PLUGIN_ROOT / "templates"
-GITIGNORE_LINES = ["**/sources/*", "!**/sources/.gitkeep", ".DS_Store"]
+GITIGNORE_LINES = ["**/sources/*", "!**/sources/.gitkeep", "**/exports/", "**/podcast/*.m4a", "**/podcast/*.wav", ".DS_Store"]
 TOPIC_DIRS = ["lessons", "reference", "lab", "sources", "assets"]
 
 
@@ -546,6 +546,207 @@ def cmd_book_extract(args):
     out({"ok": True, "files": files})
 
 
+# ---------------------------------------------------------------- export: anki
+
+
+def _anki_rows(cfg, slugs):
+    for slug in slugs:
+        for card in read_deck(topic_path(cfg, slug)):
+            tags = " ".join(t for t in ("learnloop", slug, card.get("tag", "").replace(" ", "-"), card.get("depth", "")) if t)
+            yield slug, card, tags
+
+
+def _clean(text):
+    return " ".join(str(text).replace("\t", " ").split())
+
+
+def cmd_export_anki(args):
+    """Deck → Anki. TSV (any Anki ≥ 2.1.55) by default; .apkg when genanki is installed."""
+    import hashlib
+    cfg = load_config()
+    slugs = args.slugs or sorted(cfg["topics"])
+    out_path = Path(args.out).expanduser()
+    rows = list(_anki_rows(cfg, slugs))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    if out_path.suffix == ".apkg":
+        try:
+            import genanki
+        except ImportError:
+            raise LearnloopError("genanki is not installed: `pip install genanki`, or export to .txt instead")
+
+        def stable_id(text):
+            return int(hashlib.sha1(text.encode()).hexdigest()[:8], 16)
+
+        model = genanki.Model(stable_id("learnloop-basic"), "learnloop basic",
+                              fields=[{"name": "Front"}, {"name": "Back"}],
+                              templates=[{"name": "Card", "qfmt": "{{Front}}", "afmt": "{{FrontSide}}<hr id=answer>{{Back}}"}])
+        decks = {}
+        for slug, card, tags in rows:
+            deck = decks.setdefault(slug, genanki.Deck(stable_id("learnloop::" + slug), f"learnloop::{slug}"))
+            deck.add_note(genanki.Note(model=model, fields=[card["q"], card["a"]], tags=tags.split(),
+                                       guid=genanki.guid_for("learnloop", slug, card["id"])))
+        genanki.Package(list(decks.values())).write_to_file(str(out_path))
+    else:
+        lines = ["#separator:tab", "#html:false", "#columns:GUID\tFront\tBack\tDeck\tTags",
+                 "#guid column:1", "#deck column:4", "#tags column:5"]
+        for slug, card, tags in rows:
+            lines.append("\t".join([f"learnloop-{slug}-{card['id']}", _clean(card["q"]), _clean(card["a"]),
+                                     f"learnloop::{slug}", tags]))
+        out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out({"ok": True, "file": str(out_path), "cards": len(rows), "topics": slugs})
+
+
+# ---------------------------------------------------------------- export: podcast audio
+
+SAY_NOVELTY = {"Albert", "Bad News", "Bahh", "Bells", "Boing", "Bubbles", "Cellos", "Good News", "Jester",
+               "Organ", "Superstar", "Trinoids", "Whisper", "Wobble", "Zarvox", "Deranged", "Hysterical"}
+SAY_PREFERRED = ["Samantha", "Daniel", "Karen", "Moira", "Tessa", "Alex", "Fred", "Rishi", "Anna", "Thomas", "Amélie", "Paulina"]
+SAMPLE_RATE = 22050
+
+
+def parse_podcast(text):
+    """Front matter (language, hosts) + turns written as `**A:** …` / `**B:** …`."""
+    import re
+    meta, body = {}, text
+    m = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S)
+    if m:
+        body = m.group(2)
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip()
+    turns = []
+    for line in body.splitlines():
+        t = re.match(r"\s*\*\*\s*([AB])\b[^*]*\*\*\s*:?\s*(.+)", line) or re.match(r"\s*([AB])\s*:\s*(.+)", line)
+        if t:
+            turns.append((t.group(1), t.group(2).strip()))
+        elif turns and line.strip() and not line.lstrip().startswith(("#", "<!--")):
+            turns[-1] = (turns[-1][0], turns[-1][1] + " " + line.strip())
+    if not turns:
+        raise LearnloopError("no turns found: write lines as **A:** … and **B:** …")
+    return meta, turns
+
+
+def _say_voices(language):
+    result = subprocess.run(["say", "-v", "?"], capture_output=True, text=True)
+    voices = []
+    for line in result.stdout.splitlines():
+        import re
+        m = re.match(r"(.+?)\s+([a-z]{2}_[A-Z]{2})\s+#", line)
+        if m and m.group(2).startswith(language + "_") and m.group(1).strip() not in SAY_NOVELTY:
+            voices.append(m.group(1).strip())
+    voices.sort(key=lambda v: SAY_PREFERRED.index(v) if v in SAY_PREFERRED else len(SAY_PREFERRED))
+    return voices
+
+
+def _pcm_from_wav(data):
+    import io
+    import wave
+    with wave.open(io.BytesIO(data)) as w:
+        return w.getframerate(), w.getsampwidth(), w.getnchannels(), w.readframes(w.getnframes())
+
+
+def _tts_say(text, voice, tmp):
+    target = tmp / "turn.wav"
+    subprocess.run(["say", "-v", voice, "-o", str(target), "--file-format=WAVE",
+                    f"--data-format=LEI16@{SAMPLE_RATE}", text], check=True, capture_output=True)
+    return _pcm_from_wav(target.read_bytes())
+
+
+def _http_post(url, headers, payload):
+    import urllib.request
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json", **headers})
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        return resp.read()
+
+
+def _tts_openai(text, voice, tmp):
+    data = _http_post("https://api.openai.com/v1/audio/speech",
+                      {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]},
+                      {"model": os.environ.get("LEARNLOOP_OPENAI_TTS_MODEL", "gpt-4o-mini-tts"),
+                       "voice": voice, "input": text, "response_format": "wav"})
+    return _pcm_from_wav(data)
+
+
+def _tts_elevenlabs(text, voice, tmp):
+    data = _http_post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=pcm_{SAMPLE_RATE}",
+                      {"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
+                      {"text": text, "model_id": os.environ.get("LEARNLOOP_ELEVENLABS_MODEL", "eleven_multilingual_v2")})
+    return SAMPLE_RATE, 2, 1, data
+
+
+def _tts_fake(text, voice, tmp):
+    # Tests only: 10 ms of silence per word.
+    return SAMPLE_RATE, 2, 1, b"\x00\x00" * (SAMPLE_RATE // 100) * max(1, len(text.split()))
+
+
+def pick_engine(requested, language):
+    if requested != "auto":
+        return requested
+    if os.environ.get("LEARNLOOP_TTS_FAKE"):
+        return "fake"
+    if shutil.which("say") and _say_voices(language):
+        return "say"
+    if os.environ.get("OPENAI_API_KEY"):
+        return "openai"
+    if os.environ.get("ELEVENLABS_API_KEY") and os.environ.get("LEARNLOOP_ELEVENLABS_VOICES"):
+        return "elevenlabs"
+    raise LearnloopError(f"no text-to-speech engine for language '{language}': on macOS `say` needs a voice for it, "
+                         "or set OPENAI_API_KEY (or ELEVENLABS_API_KEY + LEARNLOOP_ELEVENLABS_VOICES). "
+                         "The script itself is ready to use with any TTS tool.")
+
+
+def engine_voices(engine, language):
+    if engine == "say":
+        voices = _say_voices(language)
+        if not voices:
+            raise LearnloopError(f"`say` has no voice for '{language}'")
+        return voices[0], voices[1] if len(voices) > 1 else voices[0]
+    if engine == "openai":
+        a, _, b = os.environ.get("LEARNLOOP_OPENAI_VOICES", "alloy,verse").partition(",")
+        return a, b or a
+    if engine == "elevenlabs":
+        a, _, b = os.environ.get("LEARNLOOP_ELEVENLABS_VOICES", "").partition(",")
+        if not a:
+            raise LearnloopError("set LEARNLOOP_ELEVENLABS_VOICES to two ElevenLabs voice IDs, comma-separated")
+        return a, b or a
+    return "fake-a", "fake-b"
+
+
+def cmd_podcast_render(args):
+    import tempfile
+    import wave
+    meta, turns = parse_podcast(Path(args.script).expanduser().read_text(encoding="utf-8"))
+    language = args.language or meta.get("language", "en")
+    engine = pick_engine(args.engine, language)
+    voice = dict(zip("AB", engine_voices(engine, language)))
+    tts = {"say": _tts_say, "openai": _tts_openai, "elevenlabs": _tts_elevenlabs, "fake": _tts_fake}[engine]
+    out_path = Path(args.out).expanduser()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = Path(tmpdir)
+        frames, params = [], None
+        for host, text in turns:
+            rate, width, channels, pcm = tts(text, voice[host], tmp)
+            if params and params != (rate, width, channels):
+                raise LearnloopError("engine returned mixed audio formats")
+            params = (rate, width, channels)
+            frames += [pcm, b"\x00" * width * channels * int(rate * 0.35)]
+        wav_path = out_path if out_path.suffix == ".wav" else tmp / "episode.wav"
+        with wave.open(str(wav_path), "wb") as w:
+            w.setnchannels(params[2])
+            w.setsampwidth(params[1])
+            w.setframerate(params[0])
+            w.writeframes(b"".join(frames))
+        if out_path.suffix != ".wav":
+            if not shutil.which("afconvert"):
+                raise LearnloopError("only .wav output is available here (afconvert is macOS-only)")
+            subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", str(wav_path), str(out_path)], check=True, capture_output=True)
+        seconds = sum(len(f) for f in frames) / (params[0] * params[1] * params[2])
+    out({"ok": True, "file": str(out_path), "engine": engine, "voices": voice, "turns": len(turns),
+         "minutes": round(seconds / 60, 1)})
+
+
 # ---------------------------------------------------------------- cli
 
 
@@ -622,6 +823,20 @@ def build_parser():
     ext.add_argument("--out", required=True, help="folder for the text files, inside the topic's sources/")
     ext.set_defaults(func=cmd_book_extract)
 
+    export = sub.add_parser("export").add_subparsers(dest="cmd", required=True)
+    anki = export.add_parser("anki")
+    anki.add_argument("slugs", nargs="*", help="topics to export (default: all)")
+    anki.add_argument("--out", required=True, help=".txt (tab-separated, any Anki) or .apkg (needs genanki)")
+    anki.set_defaults(func=cmd_export_anki)
+
+    podcast = sub.add_parser("podcast").add_subparsers(dest="cmd", required=True)
+    render = podcast.add_parser("render")
+    render.add_argument("script", help="episode script: front matter + **A:** / **B:** turns")
+    render.add_argument("--out", required=True, help=".m4a (macOS) or .wav")
+    render.add_argument("--engine", choices=["auto", "say", "openai", "elevenlabs", "fake"], default="auto")
+    render.add_argument("--language", help="ISO 639-1 code; default from the script's front matter")
+    render.set_defaults(func=cmd_podcast_render)
+
     coach = sub.add_parser("coach")
     coach.add_argument("action", choices=["on", "off", "status"])
     coach.add_argument("language", nargs="?", help="ISO 639-1 code, e.g. en, de, fr")
@@ -643,7 +858,7 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     try:
         args.func(args)
-    except (LearnloopError, json.JSONDecodeError, ValueError, KeyError, OSError, AttributeError) as exc:
+    except (LearnloopError, json.JSONDecodeError, ValueError, KeyError, OSError, AttributeError, subprocess.CalledProcessError) as exc:
         out({"error": str(exc)})
         return 1
     return 0

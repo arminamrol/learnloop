@@ -24,6 +24,12 @@ Yes, if you give it the file. PDFs are read page by page (large PDFs need popple
 **Does the language coach read all my messages?**
 The hook only checks whether a message looks like the coached language. When it does, Claude adds corrections to that answer and logs the rule you broke plus a short anonymised example. Your messages themselves are never stored.
 
+**Why is my podcast script-only?**
+`say` has no voice for that language (macOS has none for Persian, for example) and no API key is set. Set `OPENAI_API_KEY`, or use the script with any text-to-speech tool you like.
+
+**Will Anki and `/recall` fight over my reviews?**
+They keep separate schedules. Pick one place to review each topic: Anki on the phone and `/recall` at the desk works well.
+
 **Do I need Python?**
 Yes, `python3` 3.8+ with the standard library only. It's preinstalled on macOS and most Linux distributions.
 
