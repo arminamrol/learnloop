@@ -6,7 +6,7 @@ Any topic: object-oriented design, a new programming language, an architecture s
 
 [فارسی](README.fa.md)
 
-> **Status: alpha.** Phases 1–2 (`/learn`, `/recall`, `/book`, `/lang`) are implemented. See the [roadmap](#roadmap).
+> **Status: 1.0.** `/learn`, `/recall`, `/book` and `/lang` are stable and tested; feedback and issues are welcome. See the [roadmap](#roadmap).
 
 ## Why
 
@@ -139,7 +139,7 @@ Explanations can be in any language: set it once in `learner.md`, per topic, or 
 
 - [x] **Phase 1**: core workspace, `/learn` (concept and hands-on modes), `/recall`
 - [x] **Phase 2**: `/book` (read a book with a tutor), `/lang` (any human language, plus an optional passive coach during normal work)
-- [ ] **Phase 3**: Anki export, podcast episodes from lessons
+- [ ] **Next**: Anki export and podcast episodes (prototype on the `phase-3-export` branch), hooks for agents other than Claude Code
 
 ## Acknowledgements
 
