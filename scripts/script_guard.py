@@ -51,7 +51,12 @@ def main():
         if event.get("stop_hook_active") or not learner_wants_latin():
             return
         messages = list(transcript_messages(event["transcript_path"]))
-        if not any("learnloop:" in text_of(m) for m in messages if m.get("type") == "user"):
+        user_texts = [text_of(m) for m in messages if m.get("type") == "user" and text_of(m).strip()]
+        # Only sessions where a learnloop skill was actually invoked, not ones that merely mention it.
+        if not any(re.match(r"\s*(<command-name>)?/learnloop:", t) for t in user_texts):
+            return
+        # The learner switched script themself: follow them, don't fight them.
+        if user_texts and ARABIC.search(prose(user_texts[-1])):
             return
         last = next((m for m in reversed(messages) if m.get("type") == "assistant" and text_of(m).strip()), None)
         if last is None:

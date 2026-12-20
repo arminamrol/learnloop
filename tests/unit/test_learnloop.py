@@ -339,6 +339,12 @@ class ScriptGuardTests(LearnloopTestCase):
         self.assertIsNone(self.guard("fix my build", "\u0686\u0647"))
         self.assertIsNone(self.guard("/learnloop:learn oop", "\u0686\u0647", active=True))
 
+    def test_ignores_sessions_that_only_mention_learnloop(self):
+        self.assertIsNone(self.guard("how do I install learnloop:learn on codex?", "\u0686\u0647"))
+
+    def test_follows_learner_who_writes_in_persian_script(self):
+        self.assertIsNone(self.guard("/learnloop:learn oop \u0686\u0647 \u0628\u06af\u0648", "\u0686\u0647"))
+
     def test_silent_when_learner_uses_persian_script(self):
         (self.base / "config" / "learner.md").write_text("# Learner\n\n- Script: Persian script\n")
         self.assertIsNone(self.guard("/learnloop:learn oop", "\u0686\u0647"))

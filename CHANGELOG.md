@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-21
+
+### Fixed
+
+- Script guard fired in sessions that only mentioned learnloop, and against learners who deliberately wrote in Persian script. It now runs only after a learnloop skill was invoked, and follows the learner's own script in their latest message.
+
 ## [1.0.0] - 2026-12-21
 
 First public release.
