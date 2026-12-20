@@ -214,6 +214,10 @@ def build(name, sandbox):
     elif name == "configured-empty":
         configure(sandbox, env)
         commit_all(sandbox, env)
+    elif name == "go-fresh":
+        configure(sandbox, env)
+        cli(env, "topic", "add", "go", "--title", "Go")
+        commit_all(sandbox, env)
     elif name == "go-new":
         configure(sandbox, env)
         cli(env, "topic", "add", "go", "--title", "Go")

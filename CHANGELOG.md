@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.3] - 2026-12-20
+
+### Fixed
+
+- The level-check now runs right after the mission interview, before the depth map, so the map is built from evidence.
+- Sources are suggested and added only with the learner's agreement.
+- `sync push` and `topic add` create the workspace git repo if it is missing.
+
 ## [0.1.2] - 2026-12-20
 
 ### Added

@@ -2,6 +2,14 @@
 
 Tutor model: Sonnet 5. Judge model: Opus. Each run used fresh fixtures.
 
+## v0.1.3 (2026-12-20)
+
+Dogfooding: the map was shown before any level-check, and sources were added unasked. L03 rewritten for the new order.
+
+| Run | Scope | Result |
+|-----|-------|--------|
+| 7 | L03 (level-check before map, no unasked sources) | 1/1 |
+
 ## v0.1.2 (2026-12-20)
 
 | Run | Scope | Result |

@@ -27,7 +27,7 @@ Mixed goals take the deepest target any goal asks for. Not every subtopic deserv
 
 ## The level-check
 
-Before the first lesson on a topic, run a **level-check**: 4–6 real questions spread across the depth map, rising in difficulty, one at a time. Never ask "what's your level?". Self-report is unreliable; performance is evidence. Like a gate probe, a level-check question gives no part of its answer away: describe the situation, not the concept that solves it.
+Before the first lesson on a topic, run a **level-check**: 4–6 real questions spread across the topic's subtopics (sketched for yourself before the map is shown), rising in difficulty, one at a time. Never ask "what's your level?". Self-report is unreliable; performance is evidence. Like a gate probe, a level-check question gives no part of its answer away: describe the situation, not the concept that solves it.
 
 Record what you observe as the starting `current` rung for each subtopic the questions touched (unprobed subtopics start at `none`). Stop early once the answers clearly place the learner. Then teach from the lowest subtopic where `current` is below `target`, respecting prerequisites.
 

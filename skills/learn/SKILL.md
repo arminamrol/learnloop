@@ -33,13 +33,13 @@ Interview the learner, a few questions per message:
 3. **What they already know** and **what is out of scope**.
 4. **Sources they own or prefer**: books, courses, docs. Local files go into `sources/`, which is never committed; list them in `sources.md`.
 
-Then find 2–4 high-trust sources yourself (official docs, the canonical book, well-known authors) and add them to `sources.md`. Ground teaching in sources; for fast-moving or niche facts, verify instead of trusting memory.
+Write `## Why` and `## Goals` to `MISSION.md`. Then, in this order:
 
-Draft the **depth map**: 6–15 subtopics in prerequisite order, each with a target rung chosen from the goals per DEPTH.md. Show it, explain the two or three most consequential target choices, and let the learner adjust. Write `## Why`, `## Goals` and the confirmed map to `MISSION.md`.
+1. **Level-check first** (DEPTH.md). Sketch the subtopics for yourself, without showing a map yet, and use the sketch to spread 4–6 real questions across the topic. The learner's level shapes the map, so the map waits for the evidence.
+2. **Depth map**: 6–15 subtopics in prerequisite order, each with a target rung chosen from the goals per DEPTH.md and the `current` rung the level-check showed. Show it, explain the two or three most consequential choices, and let the learner adjust. Write the confirmed map to `MISSION.md`.
+3. **Sources**: in the same message as the map, suggest 2–4 high-trust sources (official docs, the canonical book, well-known authors) and ask whether to add them. Write to `sources.md` only what the learner owns or accepted. Whatever ends up listed, ground teaching in sources and verify fast-moving or niche facts instead of trusting memory.
 
-Then run the **level-check** (DEPTH.md) and record the starting `current` rungs.
-
-This step is done when `MISSION.md` has a why, goals, a confirmed depth map, and `current` set for every probed subtopic.
+This step is done when `MISSION.md` has a why, goals, and a confirmed depth map with `current` set from the level-check.
 
 ## 3. Teach, gate, record: one subtopic at a time
 
