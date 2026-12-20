@@ -2,6 +2,18 @@
 
 Tutor model: Sonnet 5. Judge model: Opus. Each run used fresh fixtures.
 
+## v0.2.0 (2026-12-21)
+
+Phase 2: `/book`, `/lang`, passive coach (hook), script guard (hook). The hooks are covered by unit tests; the scenarios cover the skills and the coach's behaviour given the hook's injected context.
+
+| Run | Scope | Result | Fixes that followed |
+|-----|-------|--------|---------------------|
+| 8 | B01–B05, G01–G05, H01 | 7/11 (B02, B04, G02, G05 failed) | Small PDFs are read without `pages`, and text is extracted with `pdftotext` when poppler is present. Recall gaps are worked one at a time with hints. Focus-lesson drills come one per turn. `coach on` is explained in the explanation language. The book skill checks git-ignored `sources/` with `ls`. |
+| 9 | B02, B04, G02, G05 | 2/4 (B04, G02 failed) | B04: say how many key ideas the recall missed without naming them, and allow no rhetorical questions. G02: the Arabic-script slip kept recurring despite the prose rules, so a deterministic `Stop`-hook script guard was added. |
+| 10 | B04 | 1/1 | — |
+
+All phase 2 scenarios pass on their latest run, except G02's script slip. That one is now enforced by the script guard hook, which unit tests verify; behavioural runs don't execute hooks.
+
 ## v0.1.3 (2026-12-20)
 
 Dogfooding: the map was shown before any level-check, and sources were added unasked. L03 rewritten for the new order.
