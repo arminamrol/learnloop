@@ -37,6 +37,14 @@
 /plugin install learnloop@learnloop
 ```
 
+برای Codex، Copilot، Cursor، Gemini CLI و agentهای دیگر:
+
+```sh
+npx skills@latest add arminamrol/learnloop
+```
+
+همه‌چیز جز سه hook (coach زبان، script guard و autosave) آنجا هم کار می‌کند.
+
 پیش‌نیازها: Claude Code، `python3` (نسخه‌ی 3.8 به بالا) و `git` اگر همگام‌سازی می‌خواهید.
 
 ## شروع سریع

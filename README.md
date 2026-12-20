@@ -28,14 +28,28 @@ learnloop fixes each one:
 
 ## Install
 
-In Claude Code:
+### Claude Code (plugin)
 
 ```
 /plugin marketplace add arminamrol/learnloop
 /plugin install learnloop@learnloop
 ```
 
-Requirements: Claude Code, `python3` (3.8+, standard library only), and `git` if you want sync. For reading large PDFs with `/book`: poppler (`brew install poppler`, `apt install poppler-utils`).
+### Codex, Copilot, Cursor, Gemini CLI, OpenCode and other agents
+
+learnloop's skills follow the open [Agent Skills](https://agentskills.io) format, and each skill folder is self-contained. Install them with [skills.sh](https://skills.sh):
+
+```sh
+npx skills@latest add arminamrol/learnloop
+```
+
+Pick all four skills (`learn`, `recall`, `book`, `lang`) and your agents. Or copy the folders under `skills/` into your agent's skills directory yourself (usually `.agents/skills/`, or `~/.agents/skills/` for all projects). Invoke them the way your agent runs skills: `/learn`, `$learn` in Codex, or just ask for them.
+
+What you get outside Claude Code: everything except the three hooks (passive language coach, Finglish script guard, autosave at session end). Lessons, gates, cards, checkpoints, books and languages all work. Install the plugin *or* the skills in Claude Code, not both.
+
+### Requirements
+
+`python3` (3.8+, standard library only), and `git` if you want sync. For reading large PDFs with `/book`: poppler (`brew install poppler`, `apt install poppler-utils`).
 
 ## Quickstart
 

@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Works beyond Claude Code: every skill folder is self-contained (references, CLI and templates copied in by `scripts/build_skills.py`), so `npx skills add` and other Agent Skills installers can install it for Codex, Copilot, Cursor, Gemini CLI, OpenCode and more. Codex policy files keep the skills user-invoked.
 - `examples/`: a fictional sample workspace (a general topic, a book, a language) and an illustrative session transcript.
 
 ## [0.2.1] - 2026-12-21
