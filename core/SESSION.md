@@ -15,8 +15,8 @@ Every learnloop session, whatever the skill, opens and closes the same way. The 
 
 Close when the learner says stop, when the session's goal is reached, or when you notice fatigue (answers getting shorter and sloppier). Offer to close rather than pushing on.
 
-1. **Review cards**: add 2–5 cards with `LL deck add` for what was taught *and* gated this session. Card rules below.
-2. **Depth map**: update `current` and `status` in `MISSION.md` for every subtopic gated this session.
+1. **Review cards**: every subtopic gated this session has 2–5 cards (`LL deck add`). Add any that are missing. Card rules below.
+2. **Depth map and pages**: `MISSION.md` shows the current rung and status of every subtopic gated or skipped this session, and every subtopic that reached `done` has its lesson page ([PAGES.md](PAGES.md)). Write any that are missing.
 3. **Log**: prepend an entry to `log.md` (format below).
 4. **Glossary and notes**: add new terms to `glossary.md`. Put lasting learner preferences in `NOTES.md` (topic-specific) or `learner.md` → Notes (cross-topic; then `LL learner sync`).
 5. **Sync**: `LL sync push <slug> --message "learnloop(<slug>): <what happened in ≤8 words>"`. Report a `warning` to the learner in one line.
@@ -46,5 +46,7 @@ A card trains *retrieval*, so it must make the learner produce something, not re
 - Set `tag` to the subtopic and `depth` to the rung the card tests.
 - `apply` and `master` cards are small scenarios: "You have X and Y happens. What do you do?"
 - The answer is short: what a good answer must contain, not an essay.
+
+Before adding, re-read each card against the lesson and the learner's passing answer: the answer must agree with what was taught. A wrong card is worse than none, because spaced repetition drills it in.
 
 Only add cards for material the learner has actually passed a gate on. Cards for things they never understood become leeches.

@@ -14,7 +14,7 @@ Shared rules live in `core/` two directories above this skill's base directory. 
 1. `LL config show`. Not configured → there is nothing to review yet; suggest `/learnloop:learn <topic>` and stop.
 2. Read `learner.md`. For each topic you will review, the explanation language is resolved per LANGUAGE.md.
 3. Topic argument given → `LL sync pull <slug>`; otherwise pull every topic in `LL topic list`. In the `single` layout one pull covers all topics.
-4. `LL deck due [slug] --limit <N>` (default 8; the learner may ask for more or fewer).
+4. `LL deck due [slug] --limit <N>` (default 8; the learner may ask for more or fewer). With a topic argument, pass its slug every time you fetch due cards: the whole review stays inside that topic.
 5. No cards due → show each topic's `nextDue` from `LL topic list` and stop. An empty queue is success, not a reason to invent questions.
 
 Tell the learner in one line: how many cards, from which topics, and the remaining due count.

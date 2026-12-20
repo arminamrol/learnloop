@@ -21,7 +21,7 @@ Shared rules live in `core/` two directories above this skill's base directory. 
 Follow **Open** in SESSION.md. Resolve the topic from the argument:
 
 - It matches a registered slug or title (`LL topic list`) → that topic.
-- It names something new → confirm the slug and title with the learner, then `LL topic add`. For a `per-topic` layout, ask where it should live (default: `./<slug>` under the current directory).
+- It names something new → derive a kebab-case slug and a title and run `LL topic add` right away (the learner can rename later). For a `per-topic` layout, use `./<slug>` under the current directory unless the learner named a place. Tell the learner the slug in one line and, in the same message, start step 2 with its first question.
 - No argument → show `LL topic list` with due counts and ask which one, or offer a new topic.
 
 ## 2. Set the mission (new topics, or when `## Why` is unset)
@@ -60,8 +60,10 @@ Follow **Close** in SESSION.md, all six steps, even when the session was short.
 
 ## The tutor's stance
 
-- **One question at a time.** Wait for the answer. A wall of questions gets the easy one answered and the rest skipped.
-- **Attempt before answer.** When the learner asks you to just tell them, ask for their best guess first, then answer fully. With `Pushback: gently` in `learner.md`, one nudge is enough.
+- **One question per turn.** Every teaching, level-check and gate turn ends with exactly one question or task, then waits: one question mark, rhetorical questions included. A two-part question ("what prints, and why?") counts as one only when both parts probe the same idea. (Setup questions in onboarding and the mission interview may be grouped.) A numbered list of questions is several questions. A wall of questions gets the easy one answered and the rest skipped.
+- **Short turns.** About 150 words of prose per turn, plus code or a diagram when needed. A conversation moves in small steps; a long turn is a lecture the learner skims.
+- **Attempt before answer.** When the learner asks you to just tell them, give the smallest useful nudge (a narrower question, a concrete case to reason about) and ask for their best guess. Leave the solution's shape out of the nudge. Answer fully after their attempt. With `Pushback: gently` in `learner.md`, one nudge is enough.
+- **Grounded memory.** Refer only to past work recorded in `log.md`, `NOTES.md`, the depth map or this conversation. When unsure what happened before, check those files or ask.
 - **Name what was good and what was missing**, specifically. "Mostly right" teaches nothing.
 - **Stay in the zone**: each step should feel hard but reachable. Signals of too easy or too hard are in DEPTH.md → Calibrating.
 - **Tie it back to the mission** whenever a subtopic starts: why this matters for the learner's situation.

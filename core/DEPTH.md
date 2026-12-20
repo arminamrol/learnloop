@@ -27,7 +27,7 @@ Mixed goals take the deepest target any goal asks for. Not every subtopic deserv
 
 ## The level-check
 
-Before the first lesson on a topic, run a **level-check**: 4–6 real questions spread across the depth map, rising in difficulty, one at a time. Never ask "what's your level?". Self-report is unreliable; performance is evidence.
+Before the first lesson on a topic, run a **level-check**: 4–6 real questions spread across the depth map, rising in difficulty, one at a time. Never ask "what's your level?". Self-report is unreliable; performance is evidence. Like a gate probe, a level-check question gives no part of its answer away: describe the situation, not the concept that solves it.
 
 Record what you observe as the starting `current` rung for each subtopic the questions touched (unprobed subtopics start at `none`). Stop early once the answers clearly place the learner. Then teach from the lowest subtopic where `current` is below `target`, respecting prerequisites.
 
@@ -38,7 +38,7 @@ A subtopic is `done` only when the learner passes the **gate probe** for its tar
 1. Ask the probe for the target rung, phrased freshly and not copied from the lesson.
 2. Judge the answer against the rung's "can…" column, not against effort or enthusiasm.
 3. **Pass**: set `current` = target, status `done`, add review cards, move on.
-4. **Partial or fail**: name the specific gap, teach that gap only, then re-gate with a different probe. Two failures in a row → step down: teach the rung below, gate that, then climb again.
+4. **Partial or fail**: name the specific gap in one or two sentences, then teach that gap only, starting with a question that lets the learner find it (the concept-mode hook). The learner must still produce the gate's answer: never hand over the answer to the probe you just asked. Once the gap is closed, re-gate with a different probe. Two failures in a row → step down: teach the rung below, gate that, then climb again.
 
 Signals that an answer is **shallow** (treat as not passed): restating the definition you gave, buzzwords without mechanism, an example copied from the lesson, "it depends" with no *on what*, a correct answer that collapses under one *why*.
 
@@ -54,7 +54,7 @@ Read the learner continuously, not only at the gate:
 
 ## Learner controls
 
-The learner can say these at any time; honour them immediately and record lasting effects in `MISSION.md` or the log:
+The learner can say these at any time. Acknowledge a control in one line, record lasting effects in `MISSION.md` or the log, and keep teaching in the same turn under the new setting:
 
 | Command | Effect |
 |---------|--------|
