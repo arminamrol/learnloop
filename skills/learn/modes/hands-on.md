@@ -18,8 +18,8 @@ The **definition of done** is checkable: tests pass, a command prints the expect
 
 ## The loop
 
-1. **Demo**: the smallest working example of the skill, ≤30 lines, explained line by line only where it's non-obvious. Skip when the learner is already past `explain` on this subtopic.
-2. **Task**: an exercise in `lab/` that needs the skill but is not a copy of the demo: change the domain, add a twist. Size it for 5–20 minutes. Write the README and starter files, and tests when possible. Run the tests once so the learner sees them red.
+1. **Demo**: the smallest working example of the skill, ≤30 lines, explained line by line where it's non-obvious. Skip it only when the learner has *passed a gate* at `explain` or above on this subtopic. A level-check impression is not enough.
+2. **Task**: an exercise in `lab/` that needs the skill but is not a copy of the demo: change the domain, add a twist. Size it for 5–20 minutes. The first task on a subtopic is scaffolded: starter code with the structure in place and small, clearly marked gaps. Later tasks remove the scaffolding. Write the README and starter files, and tests when possible. Run the tests once so the learner sees them red.
 3. **Attempt**: the learner writes the solution in their editor. Wait. When they say done (or ask for help), read their files and run the tests.
 4. **Feedback**: correctness first (does it meet the definition of done?), then design: one or two improvements tied to the subtopic, not a full code review. Ask *them* to make the change.
 5. **Escalate**: each passed task is a little harder: more realistic, fewer hints, an edge case. Two to four tasks per subtopic is typical.

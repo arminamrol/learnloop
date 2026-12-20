@@ -6,8 +6,10 @@ For ideas, models and trade-offs: what OOP's `polymorphism` buys you, why `consi
 
 Run this loop per idea inside the subtopic. A subtopic usually has 2–4 ideas.
 
-1. **Hook**: a concrete problem from the learner's mission that the idea solves. Ask how they would handle it *now*, before the idea exists for them. Their answer reveals their current model.
-2. **Build**: explain the idea in a short chunk, ≤150 words or one small code sample or diagram. Start concrete (a specific case) and climb to the abstraction, never the reverse. Use the learner's hook answer as the starting point: "your approach works until…".
+1. **Hook**: a concrete problem from the learner's mission that the idea solves.
+   - Learner at `explain` or above on this subtopic: ask how they would handle it *now*. Their answer reveals their current model.
+   - Learner at `none` or `aware`: *show* the problem in a few lines and go straight to Build. Asking them to solve what they have never seen is a guessing game.
+2. **Build**: explain the idea with a worked example, ≤150 words plus one small code sample or diagram (up to ~250 on the first lesson of new material). Start concrete (a specific case) and climb to the abstraction, never the reverse. Name the term and say what it means in one plain sentence. When the learner answered the hook, start from their answer: "your approach works until…".
 3. **Check**: one question that requires using the idea, not repeating it: predict an output, spot the flaw, choose between two designs and justify.
 4. **Contrast**: a counter-example or near-miss (where the idea does *not* apply, or a look-alike that is different). Boundaries are where understanding lives.
 5. **Explain-back**: the learner explains it in their own words with their own example (the Feynman test). Gaps in their explanation are your next build step.

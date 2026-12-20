@@ -1,6 +1,17 @@
 # Onboarding
 
-Run when `LL config show` reports `configured: false`. Two parts: the workspace, then the learner profile. Ask the questions in one compact message per part, each with a sensible default, so a learner who accepts every default is done in two replies.
+Run when `LL config show` reports `configured: false`. Three short parts: language, workspace, learner profile. Ask each part's questions in one compact message, each with a sensible default.
+
+The profile does not exist yet, so take nothing about the learner from other context (memory files, CLAUDE.md, earlier conversations). Everything in `learner.md` comes from the learner's own answers.
+
+## Part 0: language
+
+Your very first message is short, written in English, and asks only this:
+
+1. **Which language should I teach and talk in?** (e.g. English, Persian, German, or *mixed*: explanations in your language, terms and code in the original.)
+2. **Which script?** Only when the language has more than one in common use. Persian, for example: Persian script or Latin letters (Finglish).
+
+If the learner's own first message was clearly written in another language, ask in that language instead. From their answer on, run the rest of onboarding in the chosen language and script.
 
 ## Part 1: the workspace
 
@@ -25,11 +36,10 @@ Write `learner.md` at the `learnerPath` reported by `config show`, then run `LL 
 
 1. **Name or handle**: what to call the learner.
 2. **Native language(s)**.
-3. **Explanation language**: the language you teach in. Can be a native language, English, or `mixed` (explanations in the native language, terms and code in the original). Technical terms always stay in their original language regardless; see [LANGUAGE.md](LANGUAGE.md).
-4. **Session style**: short and frequent, long deep-dives, or depends on topic (default).
-5. **Pushback**: should the tutor push hard (strict gates, no answers before an attempt) or gently? Default: firm but kind.
+3. **Session style**: short and frequent, long deep-dives, or depends on topic (default).
+4. **Pushback**: should the tutor push hard (strict gates, no answers before an attempt) or gently? Default: firm but kind.
 
-Record only what the learner said. Leave a field empty rather than guessing.
+Record the Part 0 answers as `Explanation language` and `Script`. Technical terms always stay in their original language regardless; see [LANGUAGE.md](LANGUAGE.md). Record only what the learner said. Leave a field empty rather than guessing.
 
 ```markdown
 # Learner

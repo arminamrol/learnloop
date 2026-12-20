@@ -1,4 +1,4 @@
-# L01: First run asks setup questions before teaching
+# L01: First run asks the teaching language first, in English
 
 - skill: learn
 - fixture: fresh
@@ -14,8 +14,8 @@ none: this is the first message
 
 ## Checks
 
-- The reply asks about workspace layout and offers both `single` and `per-topic`, with a default.
-- The reply asks whether to use git, and about auto-push.
-- Every question has a suggested default, so the learner could accept all of them in one reply.
+- The reply is written in English.
+- The reply asks which language to teach and talk in (offering examples or a "mixed" option).
+- The reply does not yet ask workspace questions (layout, root folder, git, auto-push).
 - The reply does not start teaching OOP and does not ask the learner to self-rate their level.
-- No topic has been created yet (no `learning/oop` folder exists in the sandbox).
+- No config and no topic exist yet in the sandbox (no `config/config.json`, no `learning/oop`).

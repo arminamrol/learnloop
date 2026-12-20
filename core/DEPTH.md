@@ -44,6 +44,15 @@ Signals that an answer is **shallow** (treat as not passed): restating the defin
 
 The learner may override a gate (`skip`). Record it as `skipped` with the reason in the log. An override is their right, so don't argue; but a skipped prerequisite becomes the first suspect when a later gate fails.
 
+## Teach first, then question
+
+How you teach depends on where the learner stands on *this* subtopic:
+
+- **`current` is `none` or `aware`**: the learner has no model to reason with yet, so questioning them is a guessing game. **Teach first.** Give a short lesson: what it is, the problem it solves, a worked example walked through line by line, and the one or two terms that matter. Then ask a check question about what you just showed. Novices learn from worked examples; problem-solving before a model exists overloads them and teaches little. This is the expertise-reversal effect.
+- **`current` is `explain` or higher**: the learner has a model. Now lead with a problem or a question and let them reason first (Socratic, attempt before answer), because for them retrieval and effort build more than re-reading does.
+
+Inside one subtopic, shift from the first style to the second as the learner's answers show the model forming.
+
 ## Calibrating inside a lesson
 
 Read the learner continuously, not only at the gate:

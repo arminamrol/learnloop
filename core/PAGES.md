@@ -1,10 +1,10 @@
 # Lesson and reference pages
 
-Teaching happens in the conversation. Pages are what the learner keeps for review: on a laptop, a phone, or printed. Write a page *after* the conversation has taught and gated the material, so it records what the learner actually learned instead of replacing the dialogue.
+Pages are the learner's reading material: something to study before and during the dialogue, and to review later on a laptop, a phone, or printed.
 
 ## Two kinds
 
-- **Lesson page** (`lessons/NNNN-<kebab-name>.html`, numbered in order): one per subtopic that reached `done`. Covers what was taught, the learner's own best example, the misconceptions they hit, and 3–5 recall prompts.
+- **Lesson page** (`lessons/NNNN-<kebab-name>.html`, numbered in order): one per subtopic. Write it when the subtopic *starts*: what it is, the problem it solves, a worked example, the key terms, common mistakes, and 3–5 recall prompts. When the gate passes, update it with the learner's own best example and the misconceptions they actually hit.
 - **Reference page** (`reference/<kebab-name>.html`): the compressed cheat sheet a topic earns over time: syntax, patterns, decision tables, comparison grids. Update it in place as subtopics finish; it is the page the learner opens most.
 
 ## Building a page
@@ -53,4 +53,4 @@ Rules:
 - New reusable widgets go into `assets/` as their own file, never inline, so the next page reuses them.
 - Link the previous and next lesson and the relevant reference page.
 
-After writing a page, open it (`open <file>` on macOS, `xdg-open` on Linux) only if the learner asked for pages to open automatically (`NOTES.md`). Otherwise give them the path.
+After writing a new lesson page, open it for the learner (`open <file>` on macOS, `xdg-open` on Linux, `start` on Windows) and give the path. If the learner said they don't want pages opened, recorded in `learner.md` → Notes, give only the path.

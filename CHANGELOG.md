@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-20
+
+### Fixed
+
+- Onboarding now asks the teaching language first, in English, and takes nothing about the learner from other context.
+- New material is taught before it is questioned: learners at `none`/`aware` get a lesson with a worked example first (expertise reversal); Socratic questioning starts once a model exists.
+- Lesson pages are written and opened when a subtopic starts, then updated after the gate.
+- Hands-on demos are skipped only after a passed gate; the first task on a subtopic is scaffolded.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

@@ -2,6 +2,14 @@
 
 Tutor model: Sonnet 5. Judge model: Opus. Each run used fresh fixtures.
 
+## v0.1.1 (2026-12-20)
+
+Dogfooding found two gaps the scenarios missed: onboarding guessed the language, and a novice got questions and tasks without being taught. L01 was rewritten and L12 (teach first) added.
+
+| Run | Scope | Result |
+|-----|-------|--------|
+| 5 | L01, L10, L12 | 3/3 |
+
 ## v0.1.0 (2026-12-20)
 
 | Run | Scope | Result | Fixes that followed |
