@@ -117,6 +117,36 @@ def check_privacy(files, problems):
                 problems.append(f"{rel}: contains an absolute personal path ({pattern.pattern})")
 
 
+def check_built(problems):
+    result = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_skills.py"), "--check"], capture_output=True, text=True)
+    if result.returncode != 0:
+        problems.append("skill copies are stale: run python3 scripts/build_skills.py")
+
+
+def check_codex_policy(problems):
+    for skill_md in sorted((ROOT / "skills").glob("*/SKILL.md")):
+        fm = frontmatter(skill_md.read_text(encoding="utf-8")) or {}
+        if fm.get("disable-model-invocation") == "true":
+            policy = skill_md.parent / "agents" / "openai.yaml"
+            if not policy.exists() or "allow_implicit_invocation: false" not in policy.read_text():
+                problems.append(f"{skill_md.parent.relative_to(ROOT)}: user-invoked skill needs agents/openai.yaml with allow_implicit_invocation: false")
+
+
+def check_self_contained(files, problems):
+    for path in files:
+        rel = path.relative_to(ROOT).as_posix()
+        if not rel.startswith("skills/") or path.suffix != ".md":
+            continue
+        skill_root = ROOT / "skills" / rel.split("/")[1]
+        text = re.sub(r"```.*?```", "", path.read_text(encoding="utf-8"), flags=re.DOTALL)
+        for target in LINK.findall(text):
+            if re.match(r"^[a-z]+:", target) or target.startswith("#"):
+                continue
+            resolved = (path.parent / target.split("#", 1)[0]).resolve()
+            if skill_root.resolve() not in resolved.parents and resolved != skill_root.resolve():
+                problems.append(f"{rel}: link leaves the skill folder ({target}); installers copy one skill at a time")
+
+
 def main():
     problems = []
     files = [f for f in tracked_files() if f.is_file()]
@@ -124,6 +154,9 @@ def main():
     check_links(files, problems)
     check_versions(manifest, problems)
     check_privacy(files, problems)
+    check_built(problems)
+    check_codex_policy(problems)
+    check_self_contained(files, problems)
     if problems:
         print("validate: FAILED")
         for problem in problems:
