@@ -342,3 +342,33 @@ class ScriptGuardTests(LearnloopTestCase):
     def test_silent_when_learner_uses_persian_script(self):
         (self.base / "config" / "learner.md").write_text("# Learner\n\n- Script: Persian script\n")
         self.assertIsNone(self.guard("/learnloop:learn oop", "\u0686\u0647"))
+
+
+SESSION_END = Path(__file__).resolve().parents[2] / "scripts" / "session_end.py"
+
+
+class SessionEndTests(LearnloopTestCase):
+    def run_hook(self, transcript_text):
+        transcript = self.base / "t.jsonl"
+        transcript.write_text(transcript_text)
+        result = subprocess.run([sys.executable, str(SESSION_END)], input=json.dumps({"transcript_path": str(transcript)}),
+                                env=self.env, capture_output=True, text=True)
+        self.assertEqual((result.returncode, result.stdout), (0, ""))
+
+    def log_lines(self, root):
+        return subprocess.run(["git", "log", "--oneline"], cwd=root, capture_output=True, text=True).stdout.splitlines()
+
+    def test_autosaves_dirty_workspace_after_learnloop_session(self):
+        root = self.init_single(git="true")
+        self.run_cli("topic", "add", "oop", "--title", "OOP")
+        self.run_hook('{"type":"user","message":{"content":"/learnloop:learn oop"}}')
+        self.assertEqual(len(self.log_lines(root)), 1)
+        self.assertIn("autosave", self.log_lines(root)[0])
+        self.run_hook('{"type":"user","message":{"content":"/learnloop:learn oop"}}')
+        self.assertEqual(len(self.log_lines(root)), 1)
+
+    def test_ignores_other_sessions(self):
+        root = self.init_single(git="true")
+        self.run_cli("topic", "add", "oop", "--title", "OOP")
+        self.run_hook('{"type":"user","message":{"content":"fix my build"}}')
+        self.assertEqual(self.log_lines(root), [])
